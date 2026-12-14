@@ -119,6 +119,17 @@
         aspect-ratio: 4 / 3;
       }
       .camera-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .scan-flash {
+        position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+        background: rgba(19, 117, 71, .30); opacity: 0; pointer-events: none;
+        transition: opacity .12s ease;
+      }
+      .scan-flash.show { opacity: 1; }
+      .scan-flash span {
+        background: var(--ok); color: #fff; font-size: 1.55rem; font-weight: 700;
+        padding: 10px 28px; border-radius: 999px; box-shadow: var(--shadow);
+      }
+      @media (prefers-reduced-motion: reduce) { .scan-flash { transition: none; } }
       .camera-frame .reticle {
         position: absolute; inset: 22% 10%; border: 3px solid rgba(255,255,255,.9);
         border-radius: 12px; box-shadow: 0 0 0 999px rgba(0,0,0,.35); pointer-events: none;
@@ -323,12 +334,13 @@
               <div class="camera-frame">
                 <video id="cameraVideo" playsinline muted></video>
                 <div class="reticle" aria-hidden="true"></div>
+                <div class="scan-flash" id="scanFlash" aria-hidden="true"><span>اتقرت ✓</span></div>
               </div>
               <div class="camera-tools">
                 <button type="button" class="tool-btn" id="switchCamBtn">بدّل الكاميرا</button>
                 <button type="button" class="tool-btn" id="torchBtn" hidden>الكشاف</button>
               </div>
-              <p class="hint" style="margin:10px 2px 0">وجّه الكاميرا على الباركود، وكل قراءة بتزوّد قطعة واحدة. نفس الباركود مش بيتحسب مرتين ورا بعض.</p>
+              <p class="hint" style="margin:10px 2px 0">وجّه الكاميرا على الباركود، وكل قراءة بتزوّد قطعة واحدة وتصفّر. نفس الباركود مش بيتحسب تاني طول ما هو قدام الكاميرا — شيّل الكاميرا عنه لحظة وبعدين قرّبها تاني لو عاوز تحسب قطعة تانية من نفس الموديل.</p>
             </div>
             <div class="camera-msg" id="cameraMsg" role="alert"></div>
 
@@ -574,6 +586,49 @@
       function buzz(pattern) {
         if (navigator.vibrate) { try { navigator.vibrate(pattern); } catch (e) {} }
       }
+      /* Scanner beep via Web Audio (no sound file). The context is created/resumed
+         on a user tap (opening the camera, manual add) so phones allow the sound. */
+      var audioCtx = null;
+      function ensureAudio() {
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          return audioCtx;
+        } catch (e) { return null; }
+      }
+      function tone(freq, seconds, type, delay, volume) {
+        var ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          var start = ctx.currentTime + (delay || 0);
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(volume, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + seconds);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + seconds + 0.02);
+        } catch (e) {}
+      }
+      function beepOk() { tone(2093, 0.1, "sine", 0, 0.2); }
+      function beepErr() {
+        tone(220, 0.16, "square", 0, 0.1);
+        tone(220, 0.16, "square", 0.2, 0.1);
+      }
+      function errorBuzz() { buzz([60, 40, 60]); beepErr(); }
+      var scanFlashTimer = null;
+      function flashScanned() {
+        var flash = el("scanFlash");
+        if (!flash) return;
+        flash.classList.add("show");
+        clearTimeout(scanFlashTimer);
+        scanFlashTimer = setTimeout(function () { flash.classList.remove("show"); }, 650);
+      }
       function showToast(message, onUndo) {
         toastMsg.textContent = message;
         undoAction = onUndo || null;
@@ -782,7 +837,7 @@
       }
 
       /* ---------- Count operations ---------- */
-      function addItem(item) {
+      function addItem(item, source) {
         var b = branch();
         var uid = itemUid(item);
         var existing = b.items[uid];
@@ -801,6 +856,8 @@
         var qty = b.items[uid].qty;
         setFeedback("ok", "+1", "الكود " + item.code + " • بقى " + qty + " قطعة في " + b.name, item.name);
         buzz(40);
+        beepOk();
+        if (source === "camera") flashScanned();
       }
 
       function setQty(uid, qty) {
@@ -832,8 +889,28 @@
         });
       }
 
-      var lastCameraValue = "";
-      var lastCameraAt = 0;
+      /* Codes the camera has already read: value -> last time it was seen.
+         A code stays blocked while it keeps appearing in front of the camera,
+         and frees up only after it has been out of view for 1.2 seconds, so
+         holding the camera on one piece never counts it twice. A different
+         code is never blocked and scans immediately. */
+      var blockedCameraCodes = {};
+      var CAMERA_CLEAR_MS = 1200;
+      function handleCameraFrame(values) {
+        var now = Date.now();
+        var seen = {};
+        values.forEach(function (v) { seen[String(v).trim().toLowerCase()] = true; });
+        Object.keys(blockedCameraCodes).forEach(function (key) {
+          if (seen[key]) blockedCameraCodes[key] = now;
+          else if (now - blockedCameraCodes[key] >= CAMERA_CLEAR_MS) delete blockedCameraCodes[key];
+        });
+        for (var i = 0; i < values.length; i++) {
+          if (!blockedCameraCodes[String(values[i]).trim().toLowerCase()]) {
+            addByValue(values[i], "camera");
+            break;
+          }
+        }
+      }
       function addByValue(rawValue, source) {
         var value = String(rawValue || "").trim();
         if (!value) {
@@ -841,7 +918,17 @@
             source === "manual"
               ? "اكتب الكود المختصر الـ5 أرقام وبعدين دوس «ضيف +1»."
               : "الكاميرا ما قرتش حاجة، قرّبها من الباركود وجرّب تاني.");
+          if (source === "manual") errorBuzz();
           return false;
+        }
+        if (source === "camera") {
+          var camKey = value.toLowerCase();
+          var camNow = Date.now();
+          if (blockedCameraCodes[camKey] && camNow - blockedCameraCodes[camKey] < CAMERA_CLEAR_MS) {
+            blockedCameraCodes[camKey] = camNow; /* still in view: keep it blocked, count nothing */
+            return false;
+          }
+          blockedCameraCodes[camKey] = camNow;
         }
         if (source === "manual" && !/^\d{5}$/.test(value)) {
           if (/[^0-9]/.test(value)) {
@@ -851,22 +938,14 @@
             setFeedback("err", "الكود المختصر 5 أرقام، واللي دخلته " + value.length + " أرقام: " + value,
               "ما اتسجلش حاجة. راجع الكود المختصر المكتوب على الصنف ودخّله 5 أرقام بالظبط.");
           }
-          buzz([60, 40, 60]);
+          errorBuzz();
           return false;
         }
         if (source === "camera" && (!/^[A-Za-z0-9-]+$/.test(value) || !/[0-9]/.test(value))) {
           setFeedback("err", "الكاميرا قرأت حاجة مش مظبوطة: " + value,
             "ما اتسجلش حاجة. قرّب الكاميرا من الباركود وجرّب تاني، أو دخّل الكود المختصر الـ5 أرقام بإيدك.");
-          buzz([60, 40, 60]);
+          errorBuzz();
           return false;
-        }
-        if (source === "camera") {
-          var now = Date.now();
-          if (value.toLowerCase() === lastCameraValue && now - lastCameraAt < 1800) {
-            return false; /* same barcode still in front of the camera */
-          }
-          lastCameraValue = value.toLowerCase();
-          lastCameraAt = now;
         }
         var matches = lookup(value, source === "manual");
         if (matches.length === 0) {
@@ -877,20 +956,21 @@
             source === "manual"
               ? "ما اتسجلش حاجة. اتأكد من الـ5 أرقام، ولو الصنف جديد ضيفه في الشيت الأول."
               : "ما اتسجلش حاجة. اتأكد إنك قرأت الباركود الصح، أو دخّل الكود المختصر الـ5 أرقام بإيدك.");
-          buzz([60, 40, 60]);
+          errorBuzz();
           return false;
         }
         if (matches.length > 1) {
-          openPicker(value, matches);
+          openPicker(value, matches, source);
           buzz(80);
           return true;
         }
-        addItem(matches[0]);
+        addItem(matches[0], source);
         return true;
       }
 
       manualForm.addEventListener("submit", function (event) {
         event.preventDefault();
+        ensureAudio();
         var ok = addByValue(manualInput.value, "manual");
         if (ok) {
           manualInput.value = "";
@@ -990,7 +1070,7 @@
         return wrap;
       }
 
-      function openPicker(value, matches) {
+      function openPicker(value, matches, source) {
         openSheet(function (box) {
           sheetTitle(box, "الكود ده مربوط بأكتر من صنف");
           sheetText(box, "«" + value + "» موجود في الشيت لأكتر من موديل، فاختار الصنف الصح اللي في إيدك عشان الجرد ما يتلخبطش:");
@@ -1013,7 +1093,7 @@
             btn.appendChild(code);
             btn.addEventListener("click", function () {
               closeSheet();
-              addItem(item);
+              addItem(item, source);
             });
             actions.appendChild(btn);
           });
@@ -1261,9 +1341,11 @@
         detecting = true;
         detector.detect(cameraVideo).then(function (codes) {
           detecting = false;
-          if (codes && codes.length > 0 && codes[0].rawValue) {
-            addByValue(codes[0].rawValue, "camera");
-          }
+          var values = [];
+          (codes || []).forEach(function (code) {
+            if (code && code.rawValue) values.push(code.rawValue);
+          });
+          handleCameraFrame(values);
         }).catch(function () { detecting = false; });
       }
       function startCamera() {
@@ -1314,6 +1396,7 @@
         });
       }
       scanBtn.addEventListener("click", function () {
+        ensureAudio(); /* user tap: unlock the beep before the first scan */
         if (stream) stopCamera();
         else startCamera();
       });
