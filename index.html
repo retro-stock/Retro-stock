@@ -298,10 +298,191 @@
       .pick-btn .p-name .nm { direction: ltr; unicode-bidi: embed; }
       .pick-btn .p-code { display: block; color: var(--muted); font-size: .88rem; font-weight: 600; margin-top: 2px; }
       .rename-fields { display: grid; gap: 12px; margin-bottom: 16px; }
+      /* ---------- Main tabs (count / transfer / receive) ---------- */
+      .main-tabs {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+        margin-bottom: 14px;
+      }
+      .main-tab {
+        min-height: 60px; border-radius: 14px; border: 2px solid var(--line);
+        background: var(--panel); padding: 8px 4px; text-align: center;
+        font-weight: 700; font-size: 1.02rem; line-height: 1.3;
+        display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap;
+      }
+      .main-tab[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+      .tab-badge {
+        background: var(--err); color: #fff; border-radius: 999px; min-width: 26px;
+        padding: 1px 8px; font-size: .85rem; font-weight: 700; line-height: 1.5;
+      }
+      .field select {
+        width: 100%; min-width: 0; min-height: 50px; border: 1.5px solid var(--line); border-radius: 12px;
+        background: var(--panel-2); padding: 8px 12px; font-size: 1rem;
+      }
+      .field select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+      .field select:disabled { opacity: .75; }
+      .auth-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      @media (min-width: 640px) { .auth-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      .primary-btn {
+        width: 100%; min-height: 58px; border: 0; border-radius: 14px;
+        background: var(--accent); color: #fff; font-size: 1.12rem; font-weight: 700; padding: 8px 16px;
+      }
+      .green-btn {
+        width: 100%; min-height: 58px; border: 0; border-radius: 14px;
+        background: var(--ok); color: #fff; font-size: 1.12rem; font-weight: 700; padding: 8px 16px;
+      }
+      .wa-btn {
+        display: flex; align-items: center; justify-content: center; gap: 9px;
+        width: 100%; min-height: 58px; border-radius: 14px; text-decoration: none;
+        background: #1faa55; color: #fff; font-size: 1.1rem; font-weight: 700; padding: 8px 16px;
+        text-align: center;
+      }
+      .user-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .user-bar .u-main { flex: 1; min-width: 180px; }
+      .user-bar .u-name { font-weight: 700; font-size: 1.08rem; overflow-wrap: anywhere; }
+      .user-bar .u-sub { color: var(--muted); font-size: .9rem; margin-top: 1px; overflow-wrap: anywhere; }
+      .small-btn {
+        min-height: 48px; border-radius: 12px; border: 1.5px solid var(--line);
+        background: var(--panel-2); font-weight: 700; padding: 6px 16px;
+      }
+      .small-btn.danger { color: var(--err); }
+      .gate-msg {
+        border-radius: 12px; padding: 13px 15px; line-height: 1.65; font-weight: 600;
+        background: var(--warn-soft); color: var(--warn); margin-top: 12px;
+      }
+      .sync-status { margin-top: 10px; color: var(--muted); font-size: .9rem; line-height: 1.6; overflow-wrap: anywhere; }
+      .sync-status.err { color: var(--err); font-weight: 600; }
+      .wa-panel {
+        display: none; margin-top: 14px; border: 1.5px solid var(--ok); background: var(--ok-soft);
+        border-radius: 14px; padding: 14px;
+      }
+      .wa-panel.show { display: block; }
+      .wa-panel .wa-title { font-weight: 700; font-size: 1.08rem; color: var(--ok); margin-bottom: 4px; }
+      .wa-panel p { margin: 0 0 12px; line-height: 1.6; color: var(--ink); }
+      .status-chip {
+        border-radius: 999px; padding: 3px 12px; font-size: .86rem; font-weight: 700; white-space: nowrap;
+      }
+      .status-chip.sent { background: var(--warn-soft); color: var(--warn); }
+      .status-chip.received { background: var(--ok-soft); color: var(--ok); }
+      .status-chip.received_with_differences { background: var(--err-soft); color: var(--err); }
+      .transfer-card {
+        border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2);
+        padding: 13px; display: grid; gap: 8px;
+      }
+      .transfer-card .tc-head { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+      .transfer-card .tc-route { flex: 1; min-width: 160px; font-weight: 700; font-size: 1.05rem; line-height: 1.45; overflow-wrap: anywhere; }
+      .transfer-card .tc-meta { color: var(--muted); font-size: .9rem; line-height: 1.65; overflow-wrap: anywhere; }
+      .transfer-card .tc-items { font-size: .93rem; line-height: 1.7; overflow-wrap: anywhere; }
+      .transfer-card .tc-items .nm { direction: ltr; unicode-bidi: embed; }
+      .tc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .tc-actions .small-btn { flex: 1 1 140px; }
+      .tc-actions a.small-btn {
+        display: flex; align-items: center; justify-content: center; text-decoration: none; color: var(--ink);
+      }
+      .receive-row {
+        border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2);
+        padding: 12px; display: grid; gap: 10px;
+      }
+      .receive-row.done { border-color: var(--ok); background: var(--ok-soft); }
+      .receive-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .receive-controls .qty-lbl { color: var(--muted); font-weight: 600; font-size: .92rem; }
+      .receive-btn {
+        flex: 1 1 130px; min-height: 54px; border-radius: 12px; font-weight: 700; font-size: 1.05rem;
+        border: 2px solid var(--ok); background: var(--panel); color: var(--ok); padding: 6px 14px;
+        direction: ltr;
+      }
+      .receive-btn[aria-pressed="true"] { background: var(--ok); color: #fff; }
+      .diff-note { font-weight: 700; line-height: 1.6; }
+      .diff-note.short { color: var(--err); }
+      .diff-note.over { color: var(--warn); }
+      .diff-note.full { color: var(--ok); }
+      .admin-details { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+      .admin-details summary { font-weight: 700; font-size: 1.05rem; cursor: pointer; min-height: 44px; padding: 8px 0; }
+      .admin-row {
+        border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2);
+        padding: 12px; display: grid; gap: 10px; margin-top: 10px;
+      }
+      .admin-row .a-name { font-weight: 700; overflow-wrap: anywhere; }
+      .admin-row .a-email { color: var(--muted); font-size: .88rem; direction: ltr; text-align: right; overflow-wrap: anywhere; }
+      .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+      .active-toggle {
+        min-height: 50px; border-radius: 12px; font-weight: 700; width: 100%;
+        border: 1.5px solid var(--line); background: var(--panel); padding: 6px 12px;
+      }
+      .active-toggle.on { border-color: var(--ok); color: var(--ok); background: var(--ok-soft); }
+      .active-toggle.off { border-color: var(--err); color: var(--err); background: var(--err-soft); }
+      .section-gap { margin-top: 14px; }
+      [hidden] { display: none !important; }
     </style>
   </head>
   <body>
     <main class="wrap">
+      <nav class="main-tabs" role="tablist" aria-label="أقسام التطبيق">
+        <button type="button" class="main-tab" id="tabCount" role="tab" aria-selected="true">الجرد</button>
+        <button type="button" class="main-tab" id="tabTransfer" role="tab" aria-selected="false">تحويلات بضاعة <span class="tab-badge" id="transferBadge" hidden>0</span></button>
+        <button type="button" class="main-tab" id="tabWarehouse" role="tab" aria-selected="false">استلام بضاعة</button>
+      </nav>
+
+      <section class="panel" id="authPanel" aria-label="تسجيل الدخول" hidden>
+        <div id="loginBox">
+          <div class="label-row"><span class="label" id="loginTitle">تسجيل الدخول لتحويلات البضاعة</span></div>
+          <p class="hint" style="margin:0 0 12px">الجرد واستلام بضاعة المخزن بيشتغلوا من غير تسجيل دخول. تحويلات البضاعة بين الفروع بس هي اللي محتاجة حساب الفرع اللي الأدمن عملهولك باسم مستخدم وكلمة سر.</p>
+          <form id="loginForm">
+            <div class="auth-grid">
+              <div class="field">
+                <label for="loginUsername">اسم المستخدم</label>
+                <input id="loginUsername" type="text" autocomplete="username" dir="ltr" placeholder="username" required />
+              </div>
+              <div class="field">
+                <label for="loginPassword">كلمة السر</label>
+                <input id="loginPassword" type="password" autocomplete="current-password" dir="ltr" required />
+              </div>
+            </div>
+            <button type="submit" class="primary-btn" id="loginSubmit" style="margin-top:12px">ادخل</button>
+          </form>
+          <p class="sync-status" id="loginStatus" role="status" aria-live="polite"></p>
+        </div>
+        <div id="userBox" hidden>
+          <div class="user-bar">
+            <div class="u-main">
+              <div class="u-name" id="userName"></div>
+              <div class="u-sub" id="userSub"></div>
+            </div>
+            <button type="button" class="small-btn" id="refreshSyncBtn">حدّث</button>
+            <button type="button" class="small-btn danger" id="logoutBtn">اخرج</button>
+          </div>
+          <div class="gate-msg" id="gateMsg" hidden></div>
+          <p class="sync-status" id="syncStatus" role="status" aria-live="polite"></p>
+          <details class="admin-details" id="adminPanel" hidden>
+            <summary>إدارة الحسابات (الأدمن)</summary>
+            <p class="hint" style="margin:4px 0 12px">اعمل حساب واحد لكل فرع باسم مستخدم وكلمة سر من عندك وسلمهم للفرع جاهزين، واقفل حساب أي فرع أو موظف ساب الشغل عشان ما يقدرش يدخل تاني.</p>
+            <form id="createUserForm">
+              <div class="auth-grid">
+                <div class="field">
+                  <label for="newDisplayName">اسم الفرع / المسؤول</label>
+                  <input id="newDisplayName" type="text" autocomplete="off" placeholder="مثال: فرع 1" required />
+                </div>
+                <div class="field">
+                  <label for="newUsername">اسم المستخدم</label>
+                  <input id="newUsername" type="text" autocomplete="off" dir="ltr" placeholder="branch1" required />
+                </div>
+                <div class="field">
+                  <label for="newPassword">كلمة السر</label>
+                  <input id="newPassword" type="text" autocomplete="off" dir="ltr" placeholder="6 حروف أو أكتر" required />
+                </div>
+                <div class="field">
+                  <label for="newBranch">الفرع</label>
+                  <select id="newBranch"></select>
+                </div>
+              </div>
+              <button type="submit" class="primary-btn" id="createUserBtn" style="margin-top:12px">اعمل حساب الفرع</button>
+              <p class="sync-status" id="createUserStatus" role="status" aria-live="polite"></p>
+            </form>
+            <div class="label-row" style="margin-top:16px"><span class="label">الحسابات الموجودة</span></div>
+            <div id="adminList"></div>
+          </details>
+        </div>
+      </section>
+      <div id="countView">
       <div class="layout">
         <div class="controls-col">
           <section class="panel" aria-label="بيانات الجرد">
@@ -393,14 +574,238 @@
           </div>
         </section>
       </div>
+      </div>
+
+      <div id="transferView" hidden>
+        <div id="transferContent" hidden>
+          <section class="panel" aria-label="تحويلات جاية لفرعك" id="incomingPanel">
+            <div class="list-head">
+              <span class="label" id="incomingTitle">تحويلات جاية لفرعك ومستنية الاستلام</span>
+              <button type="button" class="small-btn" id="refreshReceiveBtn">حدّث</button>
+            </div>
+            <ul class="items" id="incomingList"></ul>
+            <div class="empty" id="incomingEmpty" hidden>
+              <div class="e-big">مفيش تحويلات مستنية الاستلام</div>
+              أول ما فرع تاني يبعت لك بضاعة هتظهر هنا على طول.
+            </div>
+            <div class="wa-panel" id="receiveWaPanel">
+              <div class="wa-title">الاستلام اتسجل ✓</div>
+              <p>دوس الزرار اللي تحت عشان تبعت تفاصيل الاستلام والفروق إن وجدت للأدمن على واتساب فينفذها على السيستم.</p>
+              <a class="wa-btn" id="receiveWaLink" href="#" target="_blank" rel="noopener">ابعت للأدمن واتساب</a>
+            </div>
+          </section>
+
+          <section class="panel section-gap" id="receiveDetailPanel" aria-label="تفاصيل استلام التحويل" hidden>
+            <div class="list-head">
+              <span class="label" id="receiveDetailTitle">استلام تحويل</span>
+              <button type="button" class="small-btn" id="closeReceiveBtn">اقفل</button>
+            </div>
+            <p class="hint" id="receiveDetailMeta" style="margin:8px 0 0"></p>
+            <p class="hint" style="margin:6px 0 0">من غير سكان: دوس <b dir="ltr">Receive</b> قصاد كل صنف وصل كامل، ولو وصل جزء منه بس اكتب الكمية اللي وصلت بإيدك. اللي يفضل صفر هيبان ناقص.</p>
+            <ul class="items" id="receiveItemsList"></ul>
+            <p class="diff-note" id="receiveSummary" style="margin:14px 0 0"></p>
+            <button type="button" class="green-btn" id="confirmReceiveBtn" style="margin-top:12px">أكد الاستلام</button>
+          </section>
+
+          <div class="layout section-gap">
+            <div class="controls-col">
+              <section class="panel" aria-label="بيانات التحويل">
+                <div class="label-row"><span class="label">تحويل جديد لفرع تاني</span></div>
+                <div class="meta-grid" style="margin-top:0">
+                  <div class="field">
+                    <label for="fromBranch">من فرع</label>
+                    <select id="fromBranch"></select>
+                  </div>
+                  <div class="field">
+                    <label for="toBranch">إلى فرع</label>
+                    <select id="toBranch"></select>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel" aria-label="إضافة بضاعة للتحويل">
+                <button type="button" class="scan-btn" id="tScanBtn">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3" />
+                    <path d="M7 8v8M11 8v8M15 8v8M18 8v8" />
+                  </svg>
+                  <span id="tScanBtnText">امسح الباركود بالكاميرا</span>
+                </button>
+                <div class="camera-box" id="tCameraBox">
+                  <div class="camera-frame">
+                    <video id="tCameraVideo" playsinline muted></video>
+                    <div class="reticle" aria-hidden="true"></div>
+                    <div class="scan-flash" id="tScanFlash" aria-hidden="true"><span>اتقرت ✓</span></div>
+                  </div>
+                  <div class="camera-tools">
+                    <button type="button" class="tool-btn" id="tSwitchCamBtn">بدّل الكاميرا</button>
+                    <button type="button" class="tool-btn" id="tTorchBtn" hidden>الكشاف</button>
+                  </div>
+                  <p class="hint" style="margin:10px 2px 0">كل قراءة بتزوّد قطعة واحدة وتصفّر. نفس الباركود مش بيتحسب تاني طول ما هو قدام الكاميرا — شيّل الكاميرا عنه لحظة وبعدين قرّبها تاني.</p>
+                </div>
+                <div class="camera-msg" id="tCameraMsg" role="alert"></div>
+                <div class="or-row">أو دخّل الكود المختصر بإيدك</div>
+                <form class="manual-row" id="tManualForm">
+                  <input id="tManualInput" type="text" inputmode="numeric" autocomplete="off"
+                         spellcheck="false" placeholder="الكود — 5 أرقام" aria-label="الكود المختصر، 5 أرقام" />
+                  <button type="submit" class="add-btn">ضيف +1</button>
+                </form>
+                <div class="feedback" id="tFeedback" aria-live="polite"></div>
+              </section>
+
+              <section class="panel" aria-label="إجمالي التحويل">
+                <div class="totals">
+                  <div class="total-box">
+                    <div class="t-num" id="tTotalPieces">0</div>
+                    <div class="t-lbl">إجمالي القطع</div>
+                  </div>
+                  <div class="total-box">
+                    <div class="t-num" id="tTotalModels">0</div>
+                    <div class="t-lbl">عدد الموديلات</div>
+                  </div>
+                </div>
+                <button type="button" class="green-btn" id="sendTransferBtn" style="margin-top:14px" disabled>ابعت التحويل</button>
+                <button type="button" class="small-btn danger" id="clearDraftBtn" style="width:100%;margin-top:9px" disabled>امسح اللي جمعته وابدأ من جديد</button>
+                <div class="wa-panel" id="transferWaPanel">
+                  <div class="wa-title">التحويل اتبعت واتسجل ✓</div>
+                  <p>دوس الزرار اللي تحت عشان تبعت تفاصيل التحويل للأدمن على واتساب فينفذه على السيستم.</p>
+                  <a class="wa-btn" id="transferWaLink" href="#" target="_blank" rel="noopener">ابعت للأدمن واتساب</a>
+                </div>
+              </section>
+            </div>
+
+            <section class="panel" aria-label="بضاعة التحويل">
+              <div class="list-head">
+                <span class="label">البضاعة اللي هتتحول</span>
+                <span class="hint" id="tListSub"></span>
+              </div>
+              <ul class="items" id="tItemsList"></ul>
+              <div class="empty" id="tEmptyState">
+                <div class="e-big">لسه ما جمعتش بضاعة للتحويل</div>
+                اختار الفرع اللي هتحول له، وامسح الباركود أو دخّل الكود المختصر الـ5 أرقام، وبعدين دوس «ابعت التحويل».
+              </div>
+            </section>
+          </div>
+
+          <section class="panel section-gap" aria-label="سجل التحويلات">
+            <div class="list-head">
+              <span class="label">سجل التحويلات</span>
+              <span class="hint">الحالة بتتحدث عند الكل أول ما الفرع التاني يستلم</span>
+            </div>
+            <ul class="items" id="transferHistory"></ul>
+            <div class="empty" id="transferHistoryEmpty" hidden>
+              <div class="e-big">مفيش تحويلات لسه</div>
+              أول تحويل تبعته أو يجيلك هيظهر هنا بحالته.
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div id="warehouseView" hidden>
+        <div class="layout">
+          <div class="controls-col">
+            <section class="panel" aria-label="بيانات استلام بضاعة المخزن">
+              <div class="label-row"><span class="label">استلام من المخزن الرئيسي — فرع</span></div>
+              <div class="branch-tabs" id="wBranchTabs" role="group" aria-label="اختيار فرع الاستلام"></div>
+              <div class="meta-grid">
+                <div class="field">
+                  <label for="wReceiverInput">اسم اللي بيستلم</label>
+                  <input id="wReceiverInput" type="text" autocomplete="name" placeholder="اكتب اسمك" />
+                </div>
+                <div class="field">
+                  <label for="wDateInput">تاريخ الاستلام</label>
+                  <input id="wDateInput" type="date" />
+                </div>
+              </div>
+            </section>
+
+            <section class="panel" aria-label="إضافة صنف مستلم">
+              <button type="button" class="scan-btn" id="wScanBtn">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3" />
+                  <path d="M7 8v8M11 8v8M15 8v8M18 8v8" />
+                </svg>
+                <span id="wScanBtnText">امسح الباركود بالكاميرا</span>
+              </button>
+              <div class="camera-box" id="wCameraBox">
+                <div class="camera-frame">
+                  <video id="wCameraVideo" playsinline muted></video>
+                  <div class="reticle" aria-hidden="true"></div>
+                  <div class="scan-flash" id="wScanFlash" aria-hidden="true"><span>اتقرت ✓</span></div>
+                </div>
+                <div class="camera-tools">
+                  <button type="button" class="tool-btn" id="wSwitchCamBtn">بدّل الكاميرا</button>
+                  <button type="button" class="tool-btn" id="wTorchBtn" hidden>الكشاف</button>
+                </div>
+                <p class="hint" style="margin:10px 2px 0">وجّه الكاميرا على الباركود، وكل قراءة بتزوّد قطعة واحدة وتصفّر. نفس الباركود مش بيتحسب تاني طول ما هو قدام الكاميرا — شيّل الكاميرا عنه لحظة وبعدين قرّبها تاني لو عاوز تحسب قطعة تانية من نفس الموديل.</p>
+              </div>
+              <div class="camera-msg" id="wCameraMsg" role="alert"></div>
+              <div class="or-row">أو دخّل الكود المختصر بإيدك</div>
+              <form class="manual-row" id="wManualForm">
+                <input id="wManualInput" type="text" inputmode="numeric" autocomplete="off"
+                       spellcheck="false" placeholder="الكود — 5 أرقام" aria-label="الكود المختصر، 5 أرقام" />
+                <button type="submit" class="add-btn">ضيف +1</button>
+              </form>
+              <div class="feedback" id="wFeedback" aria-live="polite"></div>
+            </section>
+
+            <section class="panel" aria-label="إجمالي الاستلام">
+              <div class="totals">
+                <div class="total-box">
+                  <div class="t-num" id="wTotalPieces">0</div>
+                  <div class="t-lbl">إجمالي القطع</div>
+                </div>
+                <div class="total-box">
+                  <div class="t-num" id="wTotalModels">0</div>
+                  <div class="t-lbl">عدد الموديلات</div>
+                </div>
+              </div>
+              <p class="autosave-status" id="wAutosaveStatus" role="status" aria-live="polite">
+                <span class="dot" aria-hidden="true"></span>
+                <span id="wAutosaveText">الحفظ التلقائي شغال</span>
+              </p>
+              <p class="hint device-note">الاستلام بيتحفظ على طول على الجهاز ده لوحده لكل فرع، وبيفضل موجود لو قفلت الصفحة وفتحتها. نزّل ملف Excel قبل ما تمسحه أو تبدأ استلام جديد.</p>
+            </section>
+          </div>
+
+          <section class="panel" aria-label="قائمة البضاعة المستلمة">
+            <div class="list-head">
+              <span class="label" id="wListTitle">اللي استلمته</span>
+              <span class="hint" id="wListSub"></span>
+            </div>
+            <div class="search-row">
+              <input id="wSearchInput" type="search" placeholder="دوّر في اللي استلمته بالاسم أو الكود…" aria-label="بحث في قائمة الاستلام" />
+            </div>
+            <p class="filter-note" id="wFilterNote" hidden></p>
+            <ul class="items" id="wItemsList"></ul>
+            <div class="empty" id="wEmptyState">
+              <div class="e-big">لسه ما استلمتش حاجة في الفرع ده</div>
+              امسح أول باركود بالكاميرا أو دخّل الكود المختصر الـ5 أرقام بإيدك، وهيظهر هنا اسم الموديل وكوده وكميته.
+            </div>
+            <div class="empty" id="wNoResults" hidden>
+              <div class="e-big">مفيش نتيجة للبحث ده</div>
+              جرّب كلمة تانية من الاسم أو جزء من الكود.
+            </div>
+          </section>
+        </div>
+      </div>
     </main>
 
-    <div class="bottom-bar">
+    <div class="bottom-bar" id="countBottomBar">
       <div class="bottom-inner">
         <button type="button" class="bar-btn danger" id="clearBtn">امسح الكل</button>
         <button type="button" class="bar-btn" id="csvBtn">CSV</button>
         <button type="button" class="bar-btn" id="excelBtn">Excel</button>
         <button type="button" class="bar-btn finish" id="finishBtn">خلصت الجرد</button>
+      </div>
+    </div>
+
+    <div class="bottom-bar" id="wBottomBar" hidden>
+      <div class="bottom-inner">
+        <button type="button" class="bar-btn danger" id="wClearBtn">امسح الكل</button>
+        <button type="button" class="bar-btn" id="wCsvBtn">CSV</button>
+        <button type="button" class="bar-btn" id="wExcelBtn">Excel</button>
+        <button type="button" class="bar-btn finish" id="wFinishBtn">خلصت الاستلام</button>
       </div>
     </div>
 
@@ -1413,6 +1818,1505 @@
       /* Restored counts show their last save time; a first visit saves right away. */
       if (state.savedAt) updateAutosaveStatus();
       else saveState();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
+    <script>
+      "use strict";
+      (function () {
+        /* ===== تحويلات بضاعة (مزامنة بين الفروع) + استلام بضاعة المخزن (محلي) =====
+           الجرد واستلام المخزن على الجهاز بس. المزامنة والحسابات لتحويلات
+           البضاعة بين الفروع فقط. */
+        var SUPABASE_URL = "https://fbxdjlpvaolsbpegyyfx.supabase.co";
+        var SUPABASE_KEY = "sb_publishable_DwqQPjQJ5wf0ErJjA87zYw_BsyrI6aW";
+        var ADMIN_WHATSAPP = "201114116117";
+
+        function $(id) { return document.getElementById(id); }
+        function esc(s) {
+          return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+        function num(n) { return Number(n || 0).toLocaleString("en-US"); }
+        function branchNames() { return state.branches.map(function (b) { return b.name; }); }
+        function fmtDateTime(iso) {
+          if (!iso) return "";
+          try {
+            return new Date(iso).toLocaleString("ar-EG-u-nu-latn",
+              { day: "numeric", month: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+          } catch (e) { return String(iso); }
+        }
+        var STATUS_LABELS = {
+          sent: "اتبعت — في الطريق",
+          received: "اتستلم كامل",
+          received_with_differences: "اتستلم بفروق"
+        };
+
+        /* ---------- Generic feedback / add-by-code (same rules as count) ---------- */
+        function setFb(fb, type, title, sub, namePart) {
+          fb.className = "feedback show " + type;
+          fb.textContent = "";
+          var t = document.createElement("div");
+          t.className = "fb-title";
+          if (namePart) {
+            var plus = document.createElement("span");
+            plus.className = "fb-name"; plus.textContent = title;
+            t.appendChild(plus);
+            t.appendChild(document.createTextNode(" "));
+            var span = document.createElement("span");
+            span.className = "fb-name"; span.textContent = namePart;
+            t.appendChild(span);
+          } else { t.textContent = title; }
+          fb.appendChild(t);
+          if (sub) {
+            var s = document.createElement("div");
+            s.className = "fb-sub"; s.textContent = sub;
+            fb.appendChild(s);
+          }
+        }
+        function addGeneric(rawValue, source, fb, onItem) {
+          var value = String(rawValue || "").trim();
+          if (!value) {
+            setFb(fb, "err", "دخّل الكود الأول",
+              source === "manual"
+                ? "اكتب الكود المختصر الـ5 أرقام وبعدين دوس «ضيف +1»."
+                : "الكاميرا ما قرتش حاجة، قرّبها من الباركود وجرّب تاني.");
+            if (source === "manual") errorBuzz();
+            return false;
+          }
+          if (source === "camera") {
+            var camKey = value.toLowerCase();
+            var camNow = Date.now();
+            if (blockedCameraCodes[camKey] && camNow - blockedCameraCodes[camKey] < CAMERA_CLEAR_MS) {
+              blockedCameraCodes[camKey] = camNow;
+              return false;
+            }
+            blockedCameraCodes[camKey] = camNow;
+          }
+          if (source === "manual" && !/^\d{5}$/.test(value)) {
+            if (/[^0-9]/.test(value)) {
+              setFb(fb, "err", "الكود المختصر أرقام بس: " + value,
+                "ما اتسجلش حاجة. الإدخال اليدوي بالكود المختصر الـ5 أرقام فقط، من غير حروف أو شرطات. الباركود الكامل بيتلقط بالكاميرا.");
+            } else {
+              setFb(fb, "err", "الكود المختصر 5 أرقام، واللي دخلته " + value.length + " أرقام: " + value,
+                "ما اتسجلش حاجة. راجع الكود المختصر المكتوب على الصنف ودخّله 5 أرقام بالظبط.");
+            }
+            errorBuzz();
+            return false;
+          }
+          if (source === "camera" && (!/^[A-Za-z0-9-]+$/.test(value) || !/[0-9]/.test(value))) {
+            setFb(fb, "err", "الكاميرا قرأت حاجة مش مظبوطة: " + value,
+              "ما اتسجلش حاجة. قرّب الكاميرا من الباركود وجرّب تاني، أو دخّل الكود المختصر الـ5 أرقام بإيدك.");
+            errorBuzz();
+            return false;
+          }
+          var matches = lookup(value, source === "manual");
+          if (matches.length === 0) {
+            setFb(fb, "err",
+              source === "manual"
+                ? "الكود المختصر ده مش موجود في الشيت: " + value
+                : "الباركود ده مش موجود في الشيت: " + value,
+              source === "manual"
+                ? "ما اتسجلش حاجة. اتأكد من الـ5 أرقام، ولو الصنف جديد ضيفه في الشيت الأول."
+                : "ما اتسجلش حاجة. اتأكد إنك قرأت الباركود الصح، أو دخّل الكود المختصر الـ5 أرقام بإيدك.");
+            errorBuzz();
+            return false;
+          }
+          if (matches.length > 1) {
+            openSheet(function (box) {
+              sheetTitle(box, "الكود ده مربوط بأكتر من صنف");
+              sheetText(box, "«" + value + "» موجود في الشيت لأكتر من موديل، فاختار الصنف الصح اللي في إيدك:");
+              var actions = document.createElement("div");
+              actions.className = "sheet-actions";
+              matches.forEach(function (item) {
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "sheet-btn pick-btn";
+                var name = document.createElement("span");
+                name.className = "p-name";
+                var nm = document.createElement("span");
+                nm.className = "nm"; nm.textContent = item.name;
+                name.appendChild(nm);
+                var code = document.createElement("span");
+                code.className = "p-code";
+                code.textContent = "الكود " + item.code + (item.barcode ? " • الباركود " + item.barcode : "");
+                btn.appendChild(name); btn.appendChild(code);
+                btn.addEventListener("click", function () { closeSheet(); onItem(item, source); });
+                actions.appendChild(btn);
+              });
+              sheetButton(actions, "إلغاء، مش هضيف حاجة", "", closeSheet);
+              box.appendChild(actions);
+            });
+            buzz(80);
+            return true;
+          }
+          onItem(matches[0], source);
+          return true;
+        }
+
+        /* ---------- Generic camera scanner (beep + anti-double-scan) ---------- */
+        function makeScanner(prefix, manualInput, onValue) {
+          var btn = $(prefix + "ScanBtn"), btnText = $(prefix + "ScanBtnText");
+          var box = $(prefix + "CameraBox"), video = $(prefix + "CameraVideo"), msg = $(prefix + "CameraMsg");
+          var switchBtn = $(prefix + "SwitchCamBtn"), torchBtn = $(prefix + "TorchBtn");
+          var flash = $(prefix + "ScanFlash");
+          var stream = null, detector = null, timer = null, detecting = false;
+          var facing = "environment", torchOn = false, flashTimer = null;
+          function problem(m) { msg.textContent = m; msg.classList.add("show"); }
+          function stop() {
+            if (timer) { clearInterval(timer); timer = null; }
+            if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
+            video.srcObject = null;
+            box.classList.remove("open");
+            btn.classList.remove("stop");
+            btnText.textContent = "امسح الباركود بالكاميرا";
+            torchOn = false; torchBtn.hidden = true;
+          }
+          function flashScanned() {
+            flash.classList.add("show");
+            clearTimeout(flashTimer);
+            flashTimer = setTimeout(function () { flash.classList.remove("show"); }, 650);
+          }
+          function handleFrame(values) {
+            var now = Date.now(), seen = {};
+            values.forEach(function (v) { seen[String(v).trim().toLowerCase()] = true; });
+            Object.keys(blockedCameraCodes).forEach(function (key) {
+              if (seen[key]) blockedCameraCodes[key] = now;
+              else if (now - blockedCameraCodes[key] >= CAMERA_CLEAR_MS) delete blockedCameraCodes[key];
+            });
+            for (var i = 0; i < values.length; i++) {
+              if (!blockedCameraCodes[String(values[i]).trim().toLowerCase()]) {
+                onValue(values[i], "camera", flashScanned);
+                break;
+              }
+            }
+          }
+          function setupTorch() {
+            torchBtn.hidden = true;
+            if (!stream) return;
+            var track = stream.getVideoTracks()[0];
+            if (track && track.getCapabilities && track.getCapabilities().torch) {
+              torchBtn.hidden = false;
+              torchBtn.textContent = "الكشاف: مقفول";
+            }
+          }
+          torchBtn.addEventListener("click", function () {
+            if (!stream) return;
+            var track = stream.getVideoTracks()[0];
+            torchOn = !torchOn;
+            track.applyConstraints({ advanced: [{ torch: torchOn }] }).then(function () {
+              torchBtn.textContent = torchOn ? "الكشاف: شغال" : "الكشاف: مقفول";
+            }).catch(function () {
+              torchOn = false;
+              problem("الكشاف مش شغال على الجهاز ده، جرّب تزود إضاءة المكان.");
+            });
+          });
+          function detectLoop() {
+            if (!detector || !stream || detecting) return;
+            detecting = true;
+            detector.detect(video).then(function (codes) {
+              detecting = false;
+              var values = [];
+              (codes || []).forEach(function (c) { if (c && c.rawValue) values.push(c.rawValue); });
+              handleFrame(values);
+            }).catch(function () { detecting = false; });
+          }
+          function start() {
+            msg.classList.remove("show");
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+              problem("الكاميرا مش متاحة هنا. دخّل الكود المختصر الـ5 أرقام بإيدك في الخانة اللي تحت وهيظهر اسم الموديل على طول.");
+              manualInput.focus(); return;
+            }
+            if (!("BarcodeDetector" in window)) {
+              problem("المتصفح ده ما بيدعمش قراءة الباركود بالكاميرا (ده بيحصل على آيفون غالبًا). جرّب متصفح كروم على أندرويد، أو دخّل الكود المختصر الـ5 أرقام بإيدك تحت.");
+              manualInput.focus(); return;
+            }
+            var wanted = ["code_128", "code_39", "code_93", "ean_13", "ean_8", "upc_a", "upc_e", "itf", "codabar", "qr_code"];
+            var formatsPromise = window.BarcodeDetector.getSupportedFormats
+              ? window.BarcodeDetector.getSupportedFormats().then(function (supported) {
+                  var usable = wanted.filter(function (f) { return supported.indexOf(f) !== -1; });
+                  return usable.length ? usable : undefined;
+                }).catch(function () { return undefined; })
+              : Promise.resolve(undefined);
+            formatsPromise.then(function (formats) {
+              detector = formats ? new window.BarcodeDetector({ formats: formats }) : new window.BarcodeDetector();
+              return navigator.mediaDevices.getUserMedia({
+                video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false
+              });
+            }).then(function (mediaStream) {
+              stream = mediaStream;
+              video.srcObject = stream;
+              box.classList.add("open");
+              btn.classList.add("stop");
+              btnText.textContent = "اقفل الكاميرا";
+              return video.play();
+            }).then(function () {
+              setupTorch();
+              timer = setInterval(detectLoop, 180);
+            }).catch(function (error) {
+              stop();
+              if (error && (error.name === "NotAllowedError" || error.name === "SecurityError")) {
+                problem("إذن الكاميرا اترفض. اسمح للصفحة تستخدم الكاميرا من إعدادات المتصفح، أو دخّل الكود المختصر الـ5 أرقام بإيدك تحت.");
+              } else if (error && error.name === "NotFoundError") {
+                problem("مش لاقي كاميرا على الجهاز ده. دخّل الكود المختصر الـ5 أرقام بإيدك في الخانة اللي تحت.");
+              } else {
+                problem("الكاميرا ما اشتغلتش. جرّب تاني، أو دخّل الكود المختصر الـ5 أرقام بإيدك في الخانة اللي تحت.");
+              }
+            });
+          }
+          btn.addEventListener("click", function () {
+            ensureAudio();
+            if (stream) stop(); else start();
+          });
+          switchBtn.addEventListener("click", function () {
+            facing = facing === "environment" ? "user" : "environment";
+            stop(); start();
+          });
+          document.addEventListener("visibilitychange", function () {
+            if (document.hidden && stream) stop();
+          });
+          return { stop: stop };
+        }
+
+        /* ---------- Generic item rows with quantity steppers ---------- */
+        function renderRows(listEl, rows, flashUid, cb) {
+          listEl.textContent = "";
+          rows.forEach(function (row) {
+            var li = document.createElement("li");
+            li.className = "item" + (row.uid === flashUid ? " flash" : "");
+            var top = document.createElement("div"); top.className = "item-top";
+            var main = document.createElement("div"); main.className = "item-main";
+            var name = document.createElement("div"); name.className = "item-name";
+            var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = row.name;
+            name.appendChild(nm); main.appendChild(name);
+            var codes = document.createElement("div"); codes.className = "item-codes";
+            var chip = document.createElement("span"); chip.className = "code-chip";
+            chip.appendChild(document.createTextNode("الكود "));
+            var b = document.createElement("b"); b.textContent = row.code; chip.appendChild(b);
+            codes.appendChild(chip);
+            if (row.barcode) {
+              var chip2 = document.createElement("span"); chip2.className = "code-chip";
+              chip2.appendChild(document.createTextNode("الباركود "));
+              var b2 = document.createElement("b"); b2.textContent = row.barcode; chip2.appendChild(b2);
+              codes.appendChild(chip2);
+            }
+            main.appendChild(codes); top.appendChild(main);
+            var del = document.createElement("button");
+            del.type = "button"; del.className = "del-btn"; del.textContent = "احذف";
+            del.setAttribute("aria-label", "احذف " + row.name);
+            del.addEventListener("click", function () { cb.onDelete(row); });
+            top.appendChild(del); li.appendChild(top);
+            var qtyRow = document.createElement("div"); qtyRow.className = "qty-row";
+            var lbl = document.createElement("span"); lbl.className = "qty-lbl"; lbl.textContent = "الكمية";
+            qtyRow.appendChild(lbl);
+            var minus = document.createElement("button");
+            minus.type = "button"; minus.className = "step-btn"; minus.textContent = "−";
+            minus.setAttribute("aria-label", "قلل قطعة من " + row.name);
+            minus.addEventListener("click", function () { cb.onQty(row, row.qty - 1); });
+            qtyRow.appendChild(minus);
+            var input = document.createElement("input");
+            input.className = "qty-input"; input.type = "number"; input.inputMode = "numeric";
+            input.min = "0"; input.step = "1"; input.value = row.qty;
+            input.setAttribute("aria-label", "كمية " + row.name);
+            input.addEventListener("input", function () {
+              var v = parseInt(input.value, 10);
+              if (isNaN(v) || v <= 0 || String(v) !== input.value.trim()) return;
+              if (cb.onLiveQty) cb.onLiveQty(row, Math.min(v, 99999));
+            });
+            input.addEventListener("change", function () {
+              var v = parseInt(input.value, 10);
+              if (isNaN(v) || v < 0) { cb.onQty(row, row.qty); return; }
+              cb.onQty(row, v);
+            });
+            qtyRow.appendChild(input);
+            var plus = document.createElement("button");
+            plus.type = "button"; plus.className = "step-btn"; plus.textContent = "+";
+            plus.setAttribute("aria-label", "زوّد قطعة من " + row.name);
+            plus.addEventListener("click", function () { cb.onQty(row, row.qty + 1); });
+            qtyRow.appendChild(plus);
+            li.appendChild(qtyRow);
+            listEl.appendChild(li);
+          });
+        }
+        function rowsOf(map) {
+          return Object.keys(map).map(function (k) { return map[k]; })
+            .filter(function (r) { return r && r.qty > 0; })
+            .sort(function (a, c) { return (c.updated || 0) - (a.updated || 0); });
+        }
+        function totalsOf(rows) {
+          return { models: rows.length, pieces: rows.reduce(function (s, r) { return s + r.qty; }, 0) };
+        }
+
+        /* ---------- Main tabs ---------- */
+        var activeTab = "count";
+        var scanners = [];
+        function showTab(name) {
+          activeTab = name;
+          $("tabCount").setAttribute("aria-selected", name === "count" ? "true" : "false");
+          $("tabTransfer").setAttribute("aria-selected", name === "transfer" ? "true" : "false");
+          $("tabWarehouse").setAttribute("aria-selected", name === "warehouse" ? "true" : "false");
+          $("countView").hidden = name !== "count";
+          $("transferView").hidden = name !== "transfer";
+          $("warehouseView").hidden = name !== "warehouse";
+          $("authPanel").hidden = name !== "transfer";
+          $("countBottomBar").hidden = name !== "count";
+          $("wBottomBar").hidden = name !== "warehouse";
+          if (typeof stopCamera === "function") stopCamera();
+          scanners.forEach(function (s) { s.stop(); });
+          if (name === "transfer") {
+            renderAuth();
+            if (isUsable()) { renderTransferForm(); loadTransfers(); if (isAdmin()) loadProfiles(); }
+          }
+          if (name === "warehouse") renderWarehouse();
+          window.scrollTo(0, 0);
+        }
+        $("tabCount").addEventListener("click", function () { showTab("count"); });
+        $("tabTransfer").addEventListener("click", function () { showTab("transfer"); });
+        $("tabWarehouse").addEventListener("click", function () { showTab("warehouse"); });
+
+        /* ---------- Supabase: accounts (transfers only) ---------- */
+        var sb = null;
+        try {
+          if (window.supabase && window.supabase.createClient) {
+            sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+          }
+        } catch (e) { sb = null; }
+        var currentUser = null, currentProfile = null;
+        var transfersCache = [], profilesCache = [], loadingTransfers = false;
+        function isAdmin() { return !!(currentProfile && currentProfile.role === "admin" && currentProfile.active); }
+        function myBranch() { return currentProfile ? currentProfile.branch : null; }
+        function isUsable() {
+          return !!(currentUser && currentProfile && currentProfile.active && (isAdmin() || myBranch()));
+        }
+        function displayName() {
+          if (!currentProfile) return currentUser ? currentUser.email : "";
+          return currentProfile.display_name || currentProfile.email || (currentUser && currentUser.email) || "";
+        }
+        function setSyncStatus(text, isErr) {
+          var s = $("syncStatus");
+          s.textContent = text || "";
+          s.classList.toggle("err", !!isErr);
+        }
+        function renderAuth() {
+          var logged = !!currentUser;
+          $("loginBox").hidden = logged;
+          $("userBox").hidden = !logged;
+          $("transferContent").hidden = !isUsable();
+          if (!sb && !logged) {
+            $("loginStatus").textContent = "خدمة الحسابات مش متاحة دلوقتي (اتأكد من النت وحدّث الصفحة). الجرد واستلام المخزن شغالين عادي.";
+            $("loginStatus").classList.add("err");
+          }
+          if (!logged) return;
+          $("userName").textContent = displayName();
+          var sub = [];
+          if (currentProfile) {
+            sub.push(isAdmin() ? "أدمن — شايف كل الفروع" : "موظف");
+            if (myBranch()) sub.push(myBranch());
+            if (currentProfile.email) sub.push(currentProfile.email);
+          } else if (currentUser.email) sub.push(currentUser.email);
+          $("userSub").textContent = sub.join(" • ");
+          var gate = $("gateMsg");
+          if (!currentProfile) {
+            gate.hidden = false;
+            gate.textContent = "حسابك لسه ما اتفعلش في النظام. كلم الأدمن عشان يحدد فرعك، وبعدين حدّث الصفحة.";
+          } else if (!currentProfile.active) {
+            gate.hidden = false;
+            gate.textContent = "الحساب ده مقفول من الأدمن، فمش هتقدر تعمل تحويلات أو تستلم. لو ده غلط كلم الأدمن.";
+          } else if (!isAdmin() && !myBranch()) {
+            gate.hidden = false;
+            gate.textContent = "الأدمن لسه ما حددش فرعك. أول ما يحدده هتقدر تحوّل وتستلم من هنا — دوس «حدّث» بعدها.";
+          } else {
+            gate.hidden = true;
+          }
+          $("adminPanel").hidden = !isAdmin();
+          if (isAdmin()) renderAdminList();
+        }
+        function usernameToEmail(username) {
+          var u = String(username || "").trim().toLowerCase();
+          return u.indexOf("@") !== -1 ? u : u + "@retro.local";
+        }
+        function validUsername(username) {
+          var u = String(username || "").trim().toLowerCase();
+          return u.indexOf("@") !== -1 ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(u) : /^[a-z0-9._-]+$/.test(u);
+        }
+        $("loginForm").addEventListener("submit", function (event) {
+          event.preventDefault();
+          if (!sb) return;
+          var username = $("loginUsername").value.trim();
+          var password = $("loginPassword").value;
+          if (!validUsername(username)) {
+            $("loginStatus").textContent = "اسم المستخدم حروف إنجليزي وأرقام بس، من غير مسافات.";
+            $("loginStatus").classList.add("err");
+            return;
+          }
+          var btn = $("loginSubmit");
+          btn.disabled = true;
+          $("loginStatus").classList.remove("err");
+          $("loginStatus").textContent = "بنسجل الدخول…";
+          sb.auth.signInWithPassword({ email: usernameToEmail(username), password: password })
+            .then(function (res) {
+              btn.disabled = false;
+              if (res.error) {
+                $("loginStatus").textContent = "اسم المستخدم أو كلمة السر غلط، أو الحساب مقفول. اتأكد وحاول تاني.";
+                $("loginStatus").classList.add("err");
+                return;
+              }
+              $("loginPassword").value = "";
+              $("loginStatus").textContent = "";
+            }).catch(function (err) {
+              btn.disabled = false;
+              $("loginStatus").textContent = "حصلت مشكلة في الاتصال: " + (err && err.message ? err.message : err);
+              $("loginStatus").classList.add("err");
+            });
+        });
+        $("logoutBtn")
+.addEventListener("click", function () {
+          if (!sb) return;
+          sb.auth.signOut().then(function () {
+            currentUser = null; currentProfile = null; transfersCache = []; profilesCache = [];
+            receiveDraft = null;
+            $("receiveDetailPanel").hidden = true;
+            updateBadge(); renderAuth();
+          });
+        });
+        $("refreshSyncBtn").addEventListener("click", function () { refreshSync(true); });
+        $("refreshReceiveBtn").addEventListener("click", function () { refreshSync(true); });
+        function refreshSync(manual) {
+          if (!sb || !currentUser) return;
+          loadProfile().then(function () {
+            renderAuth();
+            if (isUsable()) {
+              renderTransferForm();
+              loadTransfers(manual);
+              if (isAdmin()) loadProfiles();
+            }
+          });
+        }
+        function loadProfile() {
+          if (!sb || !currentUser) { currentProfile = null; return Promise.resolve(); }
+          return sb.from("profiles").select("*").eq("id", currentUser.id).maybeSingle()
+            .then(function (res) {
+              if (res.error) {
+                setSyncStatus("ما قدرناش نقرأ بيانات حسابك: " + res.error.message, true);
+                currentProfile = null;
+              } else {
+                currentProfile = res.data || null;
+              }
+            }).catch(function () { currentProfile = null; });
+        }
+        function handleSession(session) {
+          var user = session && session.user ? session.user : null;
+          var changed = (user && user.id) !== (currentUser && currentUser.id);
+          currentUser = user;
+          if (!user) {
+            currentProfile = null; transfersCache = [];
+            updateBadge(); renderAuth();
+            return;
+          }
+          if (changed || !currentProfile) {
+            loadProfile().then(function () {
+              renderAuth();
+              if (isUsable()) {
+                renderTransferForm(); loadTransfers();
+                if (isAdmin()) loadProfiles();
+              }
+            });
+          } else {
+            renderAuth();
+          }
+        }
+        if (sb) {
+          sb.auth.getSession().then(function (res) {
+            handleSession(res.data && res.data.session);
+          }).catch(function () {});
+          sb.auth.onAuthStateChange(function (event, session) { handleSession(session); });
+          /* Live updates when realtime is enabled; polling below covers the rest. */
+          try {
+            sb.channel("retro-transfers")
+              .on("postgres_changes", { event: "*", schema: "public", table: "transfers" }, function () {
+                if (isUsable()) loadTransfers();
+              })
+              .on("postgres_changes", { event: "*", schema: "public", table: "transfer_items" }, function () {
+                if (isUsable()) loadTransfers();
+              })
+              .subscribe();
+          } catch (e) {}
+        }
+        setInterval(function () {
+          if (activeTab === "transfer" && isUsable() && !document.hidden) loadTransfers();
+        }, 25000);
+
+        /* ---------- Admin: accounts ---------- */
+        function loadProfiles() {
+          if (!sb || !isAdmin()) return;
+          sb.from("profiles").select("*").order("created_at", { ascending: true })
+            .then(function (res) {
+              if (res.error) {
+                setSyncStatus("ما قدرناش نجيب الحسابات: " + res.error.message, true);
+                return;
+              }
+              profilesCache = res.data || [];
+              renderAdminList();
+            }).catch(function () {});
+        }
+        function populateNewBranch() {
+          var sel = $("newBranch");
+          if (!sel) return;
+          var prev = sel.value;
+          sel.textContent = "";
+          branchNames().forEach(function (n) {
+            var o = document.createElement("option");
+            o.value = n; o.textContent = n;
+            sel.appendChild(o);
+          });
+          if (prev && branchNames().indexOf(prev) !== -1) sel.value = prev;
+        }
+        $("createUserForm").addEventListener("submit", function (event) {
+          event.preventDefault();
+          if (!sb || !isAdmin()) return;
+          var display = $("newDisplayName").value.trim();
+          var username = $("newUsername").value.trim().toLowerCase();
+          var password = $("newPassword").value;
+          var branchName = $("newBranch").value;
+          var status = $("createUserStatus");
+          var btn = $("createUserBtn");
+          status.classList.remove("err");
+          if (!/^[a-z0-9._-]+$/.test(username)) {
+            status.textContent = "اسم المستخدم حروف إنجليزي وأرقام بس، من غير مسافات (مثال: branch1).";
+            status.classList.add("err"); return;
+          }
+          if (password.length < 6) {
+            status.textContent = "كلمة السر لازم تكون 6 حروف أو أكتر.";
+            status.classList.add("err"); return;
+          }
+          if (!branchName) {
+            status.textContent = "اختار فرع الحساب.";
+            status.classList.add("err"); return;
+          }
+          btn.disabled = true;
+          status.textContent = "بنعمل حساب " + username + "…";
+          /* Secondary client so creating the branch account never touches the admin session. */
+          var secondary = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+            auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+          });
+          secondary.auth.signUp({
+            email: usernameToEmail(username), password: password,
+            options: { data: { display_name: display || username } }
+          }).then(function (res) {
+            if (res.error) throw res.error;
+            var user = res.data && res.data.user;
+            if (!user || !user.id || (user.identities && user.identities.length === 0)) {
+              throw new Error("اسم المستخدم ده مستخدم قبل كده، اختار اسم تاني.");
+            }
+            /* Profile is auto-created by trigger; assign branch, retrying while it appears. */
+            var attempts = 0;
+            function assign() {
+              attempts += 1;
+              return sb.from("profiles").update({
+                display_name: display || username, branch: branchName, role: "staff", active: true
+              }).eq("id", user.id).select().then(function (upd) {
+                if (upd.error) throw upd.error;
+                if (upd.data && upd.data.length) return true;
+                if (attempts >= 6) return false;
+                return new Promise(function (resolve) { setTimeout(resolve, 900); }).then(assign);
+              });
+            }
+            return assign().then(function (assigned) {
+              btn.disabled = false;
+              if (!assigned) {
+                status.textContent = "الحساب اتعمل بس لسه ما ظهرش في قائمة الحسابات. دوس «حدّث» بعد شوية وحدّد فرعه من القائمة تحت.";
+                status.classList.add("err");
+              } else {
+                status.textContent = "اتعمل حساب " + username + " لفرع " + branchName +
+                  " ✓ سلّم اسم المستخدم وكلمة السر للفرع وهيدخل بيهم على طول.";
+                $("newUsername").value = "";
+                $("newPassword").value = "";
+                $("newDisplayName").value = "";
+              }
+              loadProfiles();
+            });
+          }).catch(function (err) {
+            btn.disabled = false;
+            var msg = err && err.message ? err.message : String(err);
+            if (/confirm|confirmation|not confirmed/i.test(msg)) {
+              msg = "إعداد تأكيد الإيميل شغال في Supabase وبيمنع حسابات أسماء المستخدمين. اقفل Confirm email من Authentication ثم Providers ثم Email وبعدين جرّب تاني.";
+            }
+            status.textContent = "ما اتعملش الحساب: " + msg;
+            status.classList.add("err");
+          });
+        });
+        function renderAdminList() {
+          populateNewBranch();
+          var list = $("adminList");
+          if (!list) return;
+          list.textContent = "";
+          if (!profilesCache.length) {
+            var p = document.createElement("p");
+            p.className = "hint"; p.style.marginTop = "10px";
+            p.textContent = "لسه مفيش حسابات ظاهرة. اعمل حساب لكل فرع من الفورم اللي فوق، أو دوس «حدّث».";
+            list.appendChild(p);
+            return;
+          }
+          profilesCache.forEach(function (profile) {
+            var row = document.createElement("div");
+            row.className = "admin-row";
+            var head = document.createElement("div");
+            var name = document.createElement("div");
+            name.className = "a-name";
+            name.textContent = (profile.display_name || profile.email || "بدون اسم") +
+              (currentUser && profile.id === currentUser.id ? " (انت)" : "");
+            var email = document.createElement("div");
+            email.className = "a-email"; email.textContent = profile.email || "";
+            head.appendChild(name); head.appendChild(email);
+            row.appendChild(head);
+            var grid = document.createElement("div");
+            grid.className = "admin-grid";
+            /* branch */
+            var bf = document.createElement("div"); bf.className = "field";
+            var bl = document.createElement("label"); bl.textContent = "الفرع";
+            var bsel = document.createElement("select");
+            var opts = [""].concat(branchNames());
+            if (profile.branch && opts.indexOf(profile.branch) === -1) opts.push(profile.branch);
+            opts.forEach(function (opt) {
+              var o = document.createElement("option");
+              o.value = opt; o.textContent = opt || "— لسه ما اتحددش —";
+              if ((profile.branch || "") === opt) o.selected = true;
+              bsel.appendChild(o);
+            });
+            bf.appendChild(bl); bf.appendChild(bsel); grid.appendChild(bf);
+            /* role */
+            var rf = document.createElement("div"); rf.className = "field";
+            var rl = document.createElement("label"); rl.textContent = "الصلاحية";
+            var rsel = document.createElement("select");
+            [["staff", "موظف"], ["admin", "أدمن"]].forEach(function (pair) {
+              var o = document.createElement("option");
+              o.value = pair[0]; o.textContent = pair[1];
+              if (profile.role === pair[0]) o.selected = true;
+              rsel.appendChild(o);
+            });
+            rf.appendChild(rl); rf.appendChild(rsel); grid.appendChild(rf);
+            /* active */
+            var af = document.createElement("div"); af.className = "field";
+            var al = document.createElement("label"); al.textContent = "الحساب";
+            var abtn = document.createElement("button");
+            abtn.type = "button";
+            var activeNow = !!profile.active;
+            function paintActive() {
+              abtn.className = "active-toggle " + (activeNow ? "on" : "off");
+              abtn.textContent = activeNow ? "شغال — دوس تقفله" : "مقفول — دوس تشغله";
+              abtn.setAttribute("aria-pressed", activeNow ? "true" : "false");
+            }
+            paintActive();
+            abtn.addEventListener("click", function () { activeNow = !activeNow; paintActive(); });
+            af.appendChild(al); af.appendChild(abtn); grid.appendChild(af);
+            row.appendChild(grid);
+            var save = document.createElement("button");
+            save.type = "button"; save.className = "small-btn"; save.textContent = "احفظ";
+            save.addEventListener("click", function () {
+              if (currentUser && profile.id === currentUser.id && !activeNow) {
+                setSyncStatus("مش هينفع تقفل حسابك انت وانت داخل بيه.", true);
+                return;
+              }
+              save.disabled = true; save.textContent = "بنحفظ…";
+              sb.from("profiles").update({
+                branch: bsel.value || null, role: rsel.value, active: activeNow
+              }).eq("id", profile.id).then(function (res) {
+                save.disabled = false; save.textContent = "احفظ";
+                if (res.error) {
+                  setSyncStatus("ما اتحفظش: " + res.error.message, true);
+                  return;
+                }
+                setSyncStatus("اتحفظ حساب " + (profile.display_name || profile.email || "") + " ✓");
+                if (currentUser && profile.id === currentUser.id) refreshSync();
+                loadProfiles();
+              }).catch(function (err) {
+                save.disabled = false; save.textContent = "احفظ";
+                setSyncStatus("حصلت مشكلة: " + (err && err.message ? err.message : err), true);
+              });
+            });
+            row.appendChild(save);
+            list.appendChild(row);
+          });
+        }
+
+        /* ---------- Transfers: create ---------- */
+        var tDraft = {}, tFlashUid = null, pendingItemsTransferId = null, sending = false;
+        function renderTransferForm() {
+          var fromSel = $("fromBranch"), toSel = $("toBranch");
+          var prevFrom = fromSel.value, prevTo = toSel.value;
+          var names = branchNames();
+          var fromOptions = names.slice();
+          if (!isAdmin() && myBranch() && fromOptions.indexOf(myBranch()) === -1) fromOptions.push(myBranch());
+          fromSel.textContent = "";
+          fromOptions.forEach(function (n) {
+            var o = document.createElement("option");
+            o.value = n; o.textContent = n;
+            fromSel.appendChild(o);
+          });
+          if (isAdmin()) {
+            fromSel.disabled = false;
+            fromSel.value = names.indexOf(prevFrom) !== -1 ? prevFrom : names[0];
+          } else {
+            fromSel.value = myBranch() || names[0];
+            fromSel.disabled = true;
+          }
+          toSel.textContent = "";
+          names.forEach(function (n) {
+            if (n === fromSel.value) return;
+            var o = document.createElement("option");
+            o.value = n; o.textContent = n;
+            toSel.appendChild(o);
+          });
+          if (prevTo && prevTo !== fromSel.value && names.indexOf(prevTo) !== -1) toSel.value = prevTo;
+          $("incomingTitle").textContent = isAdmin()
+            ? "تحويلات مستنية الاستلام (كل الفروع)"
+            : "تحويلات جاية لفرعك ومستنية الاستلام";
+        }
+        $("fromBranch").addEventListener("change", renderTransferForm);
+        function renderDraft() {
+          var rows = rowsOf(tDraft);
+          var totals = totalsOf(rows);
+          $("tTotalPieces").textContent = num(totals.pieces);
+          $("tTotalModels").textContent = num(totals.models);
+          $("tListSub").textContent = totals.models > 0
+            ? num(totals.models) + " موديل • " + num(totals.pieces) + " قطعة" : "";
+          $("tEmptyState").hidden = rows.length !== 0;
+          $("sendTransferBtn").disabled = rows.length === 0 || sending;
+          $("clearDraftBtn").disabled = rows.length === 0;
+          renderRows($("tItemsList"), rows, tFlashUid, {
+            onDelete: function (row) {
+              var snapshot = JSON.parse(JSON.stringify(row));
+              delete tDraft[row.uid];
+              if (tFlashUid === row.uid) tFlashUid = null;
+              renderDraft();
+              showToast("اتحذف " + snapshot.name + " من التحويل.", function () {
+                tDraft[snapshot.uid] = snapshot; renderDraft();
+              });
+            },
+            onQty: function (row, qty) {
+              if (qty <= 0) { delete tDraft[row.uid]; }
+              else { row.qty = Math.min(qty, 99999); row.updated = Date.now(); tFlashUid = row.uid; }
+              renderDraft();
+            },
+            onLiveQty: function (row, qty) {
+              row.qty = qty; row.updated = Date.now();
+              var totals2 = totalsOf(rowsOf(tDraft));
+              $("tTotalPieces").textContent = num(totals2.pieces);
+              $("tListSub").textContent = num(totals2.models) + " موديل • " + num(totals2.pieces) + " قطعة";
+            }
+          });
+        }
+        function addDraftItem(item, source, flashFn) {
+          var uid = itemUid(item);
+          if (tDraft[uid]) { tDraft[uid].qty += 1; tDraft[uid].updated = Date.now(); }
+          else {
+            tDraft[uid] = { uid: uid, code: item.code, barcode: item.barcode,
+              name: item.name, qty: 1, updated: Date.now() };
+          }
+          tFlashUid = uid;
+          renderDraft();
+          setFb($("tFeedback"), "ok", "+1",
+            "الكود " + item.code + " • بقى " + tDraft[uid].qty + " قطعة في التحويل", item.name);
+          buzz(40); beepOk();
+          if (source === "camera" && flashFn) flashFn();
+        }
+        scanners.push(makeScanner("t", $("tManualInput"), function (value, source, flashFn) {
+          addGeneric(value, source, $("tFeedback"), function (item, src) {
+            addDraftItem(item, src, flashFn);
+          });
+        }));
+        $("tManualForm").addEventListener("submit", function (event) {
+          event.preventDefault();
+          ensureAudio();
+          var ok = addGeneric($("tManualInput").value, "manual", $("tFeedback"), addDraftItem);
+          if (ok) $("tManualInput").value = ""; else $("tManualInput").select();
+          $("tManualInput").focus();
+        });
+        $("clearDraftBtn").addEventListener("click", function () {
+          var rows = rowsOf(tDraft);
+          if (!rows.length) return;
+          var totals = totalsOf(rows);
+          openSheet(function (box) {
+            sheetTitle(box, "تمسح بضاعة التحويل اللي جمعتها؟");
+            sheetText(box, "هيتمسح " + num(totals.models) + " موديل بإجمالي " + num(totals.pieces) +
+              " قطعة من التحويل اللي لسه ما اتبعتش. التحويلات اللي اتبعتت قبل كده مش هتتأثر.");
+            var actions = document.createElement("div");
+            actions.className = "sheet-actions";
+            sheetButton(actions, "أيوه، امسح الكل", "danger", function () {
+              var snapshot = JSON.parse(JSON.stringify(tDraft));
+              tDraft = {}; tFlashUid = null; pendingItemsTransferId = null;
+              closeSheet(); renderDraft();
+              showToast("اتمسحت بضاعة التحويل اللي جمعتها.", function () {
+                tDraft = snapshot; renderDraft();
+              });
+            });
+            sheetButton(actions, "لا، رجوع", "", closeSheet);
+            box.appendChild(actions);
+          });
+        });
+        function waLink(message) {
+          return "https://wa.me/" + ADMIN_WHATSAPP + "?text=" + encodeURIComponent(message);
+        }
+        function itemsLines(items, receivedMode) {
+          return items.map(function (it) {
+            var line = "- " + it.name + " (كود " + it.code + ") × " + it.qty;
+            if (receivedMode) {
+              var diff = (it.received_qty || 0) - it.qty;
+              line += " — وصل " + (it.received_qty || 0);
+              if (diff < 0) line += " (ناقص " + Math.abs(diff) + ")";
+              else if (diff > 0) line += " (زيادة " + diff + ")";
+            }
+            return line;
+          }).join("\n");
+        }
+        function transferMessage(t, items) {
+          var total = items.reduce(function (s, it) { return s + it.qty; }, 0);
+          return "تحويل بضاعة جديد — Retro\n" +
+            "من: " + t.from_branch + "\nإلى: " + t.to_branch + "\n" +
+            "اللي حوّل: " + (t.created_by_name || "") + "\n" +
+            "الأصناف:\n" + itemsLines(items, false) + "\n" +
+            "إجمالي القطع: " + total + "\n" +
+            "من فضلك نفّذ الحركة على السيستم.";
+        }
+        function receiptMessage(t, items) {
+          var total = items.reduce(function (s, it) { return s + it.qty; }, 0);
+          var got = items.reduce(function (s, it) { return s + (it.received_qty || 0); }, 0);
+          var diffs = items.filter(function (it) { return (it.received_qty || 0) !== it.qty; });
+          return "استلام تحويل بضاعة — Retro\n" +
+            "من: " + t.from_branch + "\nإلى: " + t.to_branch + "\n" +
+            "اللي حوّل: " + (t.created_by_name || "") + "\n" +
+            "اللي استلم: " + (t.received_by_name || "") + "\n" +
+            "الحالة: " + (STATUS_LABELS[t.status] || t.status) + "\n" +
+            "الأصناف:\n" + itemsLines(items, true) + "\n" +
+            "إجمالي المبعوت: " + total + " — إجمالي المستلم: " + got + "\n" +
+            (diffs.length ? "في فروق في " + diffs.length + " صنف زي ما هو موضح فوق.\n" : "مفيش فروق.\n") +
+            "من فضلك نفّذ الحركة على السيستم.";
+        }
+        $("sendTransferBtn").addEventListener("click", function () {
+          if (!sb || !isUsable() || sending) return;
+          var rows = rowsOf(tDraft);
+          if (!rows.length) return;
+          var from = isAdmin() ? $("fromBranch").value : myBranch();
+          var to = $("toBranch").value;
+          if (!from || !to || from === to) {
+            setFb($("tFeedback"), "err", "اختار فرع تاني غير فرعك", "التحويل لازم يروح لفرع مختلف عن اللي طالع منه.");
+            errorBuzz(); return;
+          }
+          sending = true; renderDraft();
+          $("sendTransferBtn").textContent = "بنبعت التحويل…";
+          var itemsPayload = rows.map(function (r) {
+            return { code: r.code, name: r.name, qty: r.qty, received_qty: 0 };
+          });
+          function finishOk(transfer) {
+            sending = false; pendingItemsTransferId = null;
+            tDraft = {}; tFlashUid = null;
+            $("sendTransferBtn").textContent = "ابعت التحويل";
+            renderDraft();
+            $("transferWaLink").href = waLink(transferMessage(transfer, itemsPayload));
+            $("transferWaPanel").classList.add("show");
+            setFb($("tFeedback"), "ok", "التحويل اتبعت ✓",
+              "من " + transfer.from_branch + " إلى " + transfer.to_branch +
+              " — الفرع التاني هيلاقيه عنده ويستلم بزر Receive.");
+            loadTransfers();
+          }
+          function finishErr(message) {
+            sending = false;
+            $("sendTransferBtn").textContent = "ابعت التحويل";
+            renderDraft();
+            setFb($("tFeedback"), "err", "التحويل ما اتبعتش", message + " البضاعة اللي جمعتها لسه قدامك، جرّب تاني.");
+            errorBuzz();
+          }
+          function insertItems(transfer) {
+            var payload = itemsPayload.map(function (it) {
+              return { transfer_id: transfer.id, code: it.code, name: it.name, qty: it.qty, received_qty: 0 };
+            });
+            return sb.from("transfer_items").insert(payload).then(function (res) {
+              if (res.error) {
+                pendingItemsTransferId = transfer.id;
+                finishErr("اتسجل التحويل بس الأصناف ما اتسجلتش: " + res.error.message + " دوس «ابعت التحويل» تاني وهنكمل نفس التحويل.");
+                return;
+              }
+              finishOk(transfer);
+            });
+          }
+          if (pendingItemsTransferId) {
+            insertItems({ id: pendingItemsTransferId, from_branch: from, to_branch: to,
+              created_by_name: displayName() }).catch(function (err) {
+              finishErr(err && err.message ? err.message : String(err));
+            });
+            return;
+          }
+          sb.from("transfers").insert({
+            from_branch: from, to_branch: to,
+            created_by: currentUser.id, created_by_name: displayName(), status: "sent"
+          }).select().single().then(function (res) {
+            if (res.error) { finishErr(res.error.message); return null; }
+            return insertItems(res.data);
+          }).catch(function (err) {
+            finishErr(err && err.message ? err.message : String(err));
+          });
+        });
+
+        /* ---------- Transfers: list / receive / history ---------- */
+        function transferItems(t) {
+          return (t.transfer_items || []).slice().sort(function (a, b) {
+            return String(a.name).localeCompare(String(b.name));
+          });
+        }
+        function isIncomingPending(t) {
+          return t.status === "sent" && (isAdmin() || t.to_branch === myBranch());
+        }
+        function updateBadge() {
+          var count = transfersCache.filter(isIncomingPending).length;
+          var badge = $("transferBadge");
+          badge.hidden = count === 0;
+          badge.textContent = count;
+        }
+        function loadTransfers(manual) {
+          if (!sb || !isUsable() || loadingTransfers) return;
+          loadingTransfers = true;
+          sb.from("transfers").select("*, transfer_items(*)")
+            .order("created_at", { ascending: false }).limit(100)
+            .then(function (res) {
+              loadingTransfers = false;
+              if (res.error) {
+                setSyncStatus("ما قدرناش نجيب التحويلات: " + res.error.message, true);
+                return;
+              }
+              transfersCache = res.data || [];
+              setSyncStatus(manual ? "اتحدثت التحويلات ✓" : "");
+              renderTransfers();
+            }).catch(function (err) {
+              loadingTransfers = false;
+              setSyncStatus("حصلت مشكلة في الاتصال: " + (err && err.message ? err.message : err), true);
+            });
+        }
+        function transferCard(t, showReceiveBtn) {
+          var items = transferItems(t);
+          var total = items.reduce(function (s, it) { return s + it.qty; }, 0);
+          var got = items.reduce(function (s, it) { return s + (it.received_qty || 0); }, 0);
+          var li = document.createElement("li");
+          li.className = "transfer-card";
+          var head = document.createElement("div"); head.className = "tc-head";
+          var route = document.createElement("div"); route.className = "tc-route";
+          route.textContent = t.from_branch + " ← " + t.to_branch;
+          var chip = document.createElement("span");
+          chip.className = "status-chip " + t.status;
+          chip.textContent = STATUS_LABELS[t.status] || t.status;
+          head.appendChild(route); head.appendChild(chip);
+          li.appendChild(head);
+          var meta = document.createElement("div"); meta.className = "tc-meta";
+          var metaText = "حوّله " + (t.created_by_name || "—") + " • " + fmtDateTime(t.created_at) +
+            " • " + num(items.length) + " موديل • " + num(total) + " قطعة";
+          if (t.status !== "sent") {
+            metaText += "\nاستلمه " + (t.received_by_name || "—") + " • " + fmtDateTime(t.received_at) +
+              " • وصل " + num(got) + " من " + num(total) + " قطعة";
+          }
+          meta.textContent = metaText;
+          meta.style.whiteSpace = "pre-line";
+          li.appendChild(meta);
+          if (items.length) {
+            var itemsDiv = document.createElement("div"); itemsDiv.className = "tc-items";
+            itemsDiv.innerHTML = items.map(function (it) {
+              var line = "<span class=\"nm\">" + esc(it.name) + "</span> (كود " + esc(it.code) + ") × " + it.qty;
+              if (t.status !== "sent") {
+                var diff = (it.received_qty || 0) - it.qty;
+                line += " — وصل " + (it.received_qty || 0);
+                if (diff < 0) line += " (ناقص " + Math.abs(diff) + ")";
+                else if (diff > 0) line += " (زيادة " + diff + ")";
+              }
+              return line;
+            }).join("<br>");
+            li.appendChild(itemsDiv);
+          }
+          var actions = document.createElement("div"); actions.className = "tc-actions";
+          if (showReceiveBtn && isIncomingPending(t)) {
+            var openBtn = document.createElement("button");
+            openBtn.type = "button"; openBtn.className = "small-btn";
+            openBtn.textContent = "افتح واستلم";
+            openBtn.addEventListener("click", function () { openReceive(t.id); });
+            actions.appendChild(openBtn);
+          }
+          var wa = document.createElement("a");
+          wa.className = "small-btn"; wa.target = "_blank"; wa.rel = "noopener";
+          wa.textContent = "ابعت للأدمن واتساب";
+          wa.href = waLink(t.status === "sent" ? transferMessage(t, items) : receiptMessage(t, items));
+          actions.appendChild(wa);
+          li.appendChild(actions);
+          return li;
+        }
+        function renderTransfers() {
+          updateBadge();
+          var incoming = transfersCache.filter(isIncomingPending);
+          var inList = $("incomingList");
+          inList.textContent = "";
+          incoming.forEach(function (t) { inList.appendChild(transferCard(t, true)); });
+          $("incomingEmpty").hidden = incoming.length !== 0;
+          var hist = $("transferHistory");
+          hist.textContent = "";
+          transfersCache.forEach(function (t) { hist.appendChild(transferCard(t, true)); });
+          $("transferHistoryEmpty").hidden = transfersCache.length !== 0;
+        }
+        var receiveDraft = null, confirming = false;
+        function openReceive(transferId) {
+          var t = transfersCache.filter(function (x) { return x.id === transferId; })[0];
+          if (!t) return;
+          receiveDraft = {
+            transfer: t,
+            items: transferItems(t).map(function (it) {
+              return { id: it.id, code: it.code, name: it.name, qty: it.qty, received: it.received_qty || 0 };
+            })
+          };
+          $("receiveWaPanel").classList.remove("show");
+          renderReceiveDetail();
+          $("receiveDetailPanel").hidden = false;
+          $("receiveDetailPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        $("closeReceiveBtn").addEventListener("click", function () {
+          receiveDraft = null;
+          $("receiveDetailPanel").hidden = true;
+        });
+        function renderReceiveDetail() {
+          if (!receiveDraft) return;
+          var t = receiveDraft.transfer;
+          $("receiveDetailTitle").textContent = "استلام تحويل من " + t.from_branch + " إلى " + t.to_branch;
+          $("receiveDetailMeta").textContent = "حوّله " + (t.created_by_name || "—") + " • " + fmtDateTime(t.created_at);
+          var list = $("receiveItemsList");
+          list.textContent = "";
+          receiveDraft.items.forEach(function (it) {
+            var li = document.createElement("li");
+            li.className = "receive-row" + (it.received === it.qty ? " done" : "");
+            var top = document.createElement("div"); top.className = "item-top";
+            var main = document.createElement("div"); main.className = "item-main";
+            var name = document.createElement("div"); name.className = "item-name";
+            var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = it.name;
+            name.appendChild(nm); main.appendChild(name);
+            var codes = document.createElement("div"); codes.className = "item-codes";
+            var chip = document.createElement("span"); chip.className = "code-chip";
+            chip.appendChild(document.createTextNode("الكود "));
+            var b = document.createElement("b"); b.textContent = it.code; chip.appendChild(b);
+            codes.appendChild(chip);
+            var chip2 = document.createElement("span"); chip2.className = "code-chip";
+            chip2.textContent = "المبعوت " + num(it.qty) + " قطعة";
+            codes.appendChild(chip2);
+            main.appendChild(codes); top.appendChild(main);
+            li.appendChild(top);
+            var controls = document.createElement("div"); controls.className = "receive-controls";
+            var lbl = document.createElement("span"); lbl.className = "qty-lbl"; lbl.textContent = "اللي وصل";
+            controls.appendChild(lbl);
+            var input = document.createElement("input");
+            input.className = "qty-input"; input.type = "number"; input.inputMode = "numeric";
+            input.min = "0"; input.step = "1"; input.value = it.received;
+            input.setAttribute("aria-label", "الكمية المستلمة من " + it.name);
+            input.addEventListener("change", function () {
+              var v = parseInt(input.value, 10);
+              it.received = isNaN(v) || v < 0 ? 0 : Math.min(v, 99999);
+              renderReceiveDetail();
+            });
+            controls.appendChild(input);
+            var btn = document.createElement("button");
+            btn.type = "button"; btn.className = "receive-btn";
+            var full = it.received === it.qty;
+            btn.setAttribute("aria-pressed", full ? "true" : "false");
+            btn.textContent = full ? "Receive ✓" : "Receive";
+            btn.setAttribute("aria-label", "Receive " + it.name);
+            btn.addEventListener("click", function () {
+              it.received = it.received === it.qty ? 0 : it.qty;
+              buzz(40);
+              renderReceiveDetail();
+            });
+            controls.appendChild(btn);
+            li.appendChild(controls);
+            var diff = it.received - it.qty;
+            if (diff !== 0) {
+              var note = document.createElement("div");
+              note.className = "diff-note " + (diff < 0 ? "short" : "over");
+              note.textContent = diff < 0
+                ? "ناقص " + num(Math.abs(diff)) + " قطعة"
+                : "زيادة " + num(diff) + " قطعة عن المبعوت";
+              li.appendChild(note);
+            }
+            list.appendChild(li);
+          });
+          var total = receiveDraft.items.reduce(function (s, it) { return s + it.qty; }, 0);
+          var got = receiveDraft.items.reduce(function (s, it) { return s + it.received; }, 0);
+          var diffCount = receiveDraft.items.filter(function (it) { return it.received !== it.qty; }).length;
+          var summary = $("receiveSummary");
+          summary.className = "diff-note " + (diffCount === 0 ? "full" : "short");
+          summary.textContent = diffCount === 0
+            ? "كله وصل كامل: " + num(got) + " من " + num(total) + " قطعة ✓"
+            : "هيتسجل الاستلام بفروق: وصل " + num(got) + " من " + num(total) +
+              " قطعة، وفي فروق في " + num(diffCount) + " صنف.";
+          $("confirmReceiveBtn").disabled = confirming;
+        }
+        $("confirmReceiveBtn").addEventListener("click", function () {
+          if (!sb || !receiveDraft || confirming) return;
+          var t = receiveDraft.transfer;
+          var items = receiveDraft.items;
+          var hasDiff = items.some(function (it) { return it.received !== it.qty; });
+          var status = hasDiff ? "received_with_differences" : "received";
+          confirming = true;
+          $("confirmReceiveBtn").textContent = "بنسجل الاستلام…";
+          renderReceiveDetail();
+          var chain = Promise.resolve();
+          items.forEach(function (it) {
+            chain = chain.then(function () {
+              return sb.from("transfer_items").update({ received_qty: it.received })
+                .eq("id", it.id).then(function (res) {
+                  if (res.error) throw res.error;
+                });
+            });
+          });
+          chain.then(function () {
+            return sb.from("transfers").update({
+              status: status, received_by: currentUser.id,
+              received_by_name: displayName(), received_at: new Date().toISOString()
+            }).eq("id", t.id).select().single();
+          }).then(function (res) {
+            if (res.error) throw res.error;
+            var updated = res.data;
+            var payload = items.map(function (it) {
+              return { code: it.code, name: it.name, qty: it.qty, received_qty: it.received };
+            });
+            confirming = false;
+            $("confirmReceiveBtn").textContent = "أكد الاستلام";
+            receiveDraft = null;
+            $("receiveDetailPanel").hidden = true;
+            $("receiveWaLink").href = waLink(receiptMessage(updated, payload));
+            $("receiveWaPanel").classList.add("show");
+            showToast(hasDiff ? "اتسجل الاستلام بفروق." : "اتسجل الاستلام كامل ✓", null);
+            loadTransfers();
+            $("incomingPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+          }).catch(function (err) {
+            confirming = false;
+            $("confirmReceiveBtn").textContent = "أكد الاستلام";
+            renderReceiveDetail();
+            setSyncStatus("الاستلام ما اتسجلش: " + (err && err.message ? err.message : err) +
+              " — اللي علمت عليه لسه قدامك، جرّب تاني.", true);
+            errorBuzz();
+          });
+        });
+
+        /* ---------- استلام بضاعة المخزن الرئيسي (محلي، من غير حسابات) ---------- */
+        var W_KEY = "retro-warehouse-receipt-v1";
+        function wDefault() {
+          return { active: 0, savedAt: null, branches: [1, 2, 3].map(function () {
+            return { receiver: "", date: todayISO(), items: {} };
+          }) };
+        }
+        function wLoad() {
+          try {
+            var raw = localStorage.getItem(W_KEY);
+            if (!raw) return wDefault();
+            var parsed = JSON.parse(raw);
+            if (!parsed || !Array.isArray(parsed.branches) || parsed.branches.length !== 3) return wDefault();
+            parsed.active = Math.min(2, Math.max(0, parsed.active | 0));
+            if (typeof parsed.savedAt !== "number" || !isFinite(parsed.savedAt)) parsed.savedAt = null;
+            parsed.branches.forEach(function (b) {
+              if (!b || typeof b !== "object") b = { receiver: "", date: todayISO(), items: {} };
+              if (typeof b.receiver !== "string") b.receiver = "";
+              if (!b.items || typeof b.items !== "object") b.items = {};
+              if (typeof b.date !== "string" || !b.date) b.date = todayISO();
+              if (Object.keys(b.items).length === 0) b.date = todayISO();
+            });
+            return parsed;
+          } catch (e) { return wDefault(); }
+        }
+        var wState = wLoad(), wSaveOk = true, wFlashUid = null;
+        function wBranch() { return wState.branches[wState.active]; }
+        function wBranchName() { return state.branches[wState.active].name; }
+        function wUpdateAutosave() {
+          var box = $("wAutosaveStatus"), text = $("wAutosaveText");
+          if (!box || !text) return;
+          var totals = totalsOf(rowsOf(wBranch().items));
+          box.classList.toggle("err", !wSaveOk);
+          if (!wSaveOk) {
+            text.textContent = "الحفظ التلقائي مش شغال على الجهاز ده دلوقتي — الاستلام لسه قدامك، نزّل Excel قبل ما تقفل الصفحة.";
+          } else if (wState.savedAt) {
+            text.textContent = "اتحفظ تلقائيًا • الساعة " + formatSaveTime(wState.savedAt) +
+              " • " + num(totals.pieces) + " قطعة في " + wBranchName();
+          } else {
+            text.textContent = "الحفظ التلقائي شغال • " + num(totals.pieces) + " قطعة في " + wBranchName();
+          }
+        }
+        function wSave() {
+          wState.savedAt = Date.now();
+          try {
+            localStorage.setItem(W_KEY, JSON.stringify(wState));
+            wSaveOk = true;
+          } catch (e) { wSaveOk = false; }
+          wUpdateAutosave();
+          return wSaveOk;
+        }
+        function renderWarehouse() {
+          var tabs = $("wBranchTabs");
+          tabs.textContent = "";
+          wState.branches.forEach(function (b, idx) {
+            var totals = totalsOf(rowsOf(b.items));
+            var btn = document.createElement("button");
+            btn.type = "button"; btn.className = "branch-tab";
+            btn.setAttribute("aria-pressed", idx === wState.active ? "true" : "false");
+            var name = document.createElement("span");
+            name.className = "b-name"; name.textContent = state.branches[idx].name;
+            var count = document.createElement("span");
+            count.className = "b-count";
+            count.textContent = totals.pieces > 0
+              ? num(totals.pieces) + " قطعة • " + num(totals.models) + " موديل" : "لسه فاضي";
+            btn.appendChild(name); btn.appendChild(count);
+            btn.addEventListener("click", function () {
+              if (wState.active === idx) return;
+              wState.active = idx; wFlashUid = null;
+              wSave(); renderWarehouse();
+              setFb($("wFeedback"), "info", "دلوقتي بتستلم في: " + wBranchName(),
+                totalsOf(rowsOf(wBranch().items)).pieces > 0
+                  ? "الاستلام اللي كان محفوظ للفرع ده رجع زي ما هو."
+                  : "الفرع ده لسه ما استلمش حاجة.");
+            });
+            tabs.appendChild(btn);
+          });
+          var b = wBranch();
+          if (document.activeElement !== $("wReceiverInput")) $("wReceiverInput").value = b.receiver;
+          if (document.activeElement !== $("wDateInput")) $("wDateInput").value = b.date;
+          var totals = totalsOf(rowsOf(b.items));
+          $("wTotalPieces").textContent = num(totals.pieces);
+          $("wTotalModels").textContent = num(totals.pieces ? totals.models : 0);
+          $("wListTitle").textContent = "اللي استلمته في " + wBranchName();
+          $("wListSub").textContent = totals.models > 0
+            ? num(totals.models) + " موديل • " + num(totals.pieces) + " قطعة" : "";
+          var has = totals.models > 0;
+          $("wFinishBtn").disabled = !has;
+          $("wExcelBtn").disabled = !has;
+          $("wCsvBtn").disabled = !has;
+          $("wClearBtn").disabled = !has;
+          wUpdateAutosave();
+          renderWarehouseList();
+        }
+        function renderWarehouseList() {
+          var rows = rowsOf(wBranch().items);
+          var query = $("wSearchInput").value.trim().toLowerCase();
+          var shown = query ? rows.filter(function (r) {
+            return r.name.toLowerCase().indexOf(query) !== -1 ||
+              r.code.indexOf(query) !== -1 ||
+              (r.barcode && r.barcode.toLowerCase().indexOf(query) !== -1);
+          }) : rows;
+          $("wEmptyState").hidden = rows.length !== 0;
+          $("wNoResults").hidden = !(rows.length > 0 && shown.length === 0);
+          if (query && rows.length > 0) {
+            $("wFilterNote").hidden = false;
+            $("wFilterNote").textContent = "البحث جايب " + num(shown.length) + " من " +
+              num(rows.length) + " موديل. الإجمالي اللي فوق للفرع كله.";
+          } else { $("wFilterNote").hidden = true; }
+          renderRows($("wItemsList"), shown, wFlashUid, {
+            onDelete: function (row) {
+              var snapshot = JSON.parse(JSON.stringify(row));
+              var idx = wState.active;
+              delete wState.branches[idx].items[row.uid];
+              if (wFlashUid === row.uid) wFlashUid = null;
+              wSave(); renderWarehouse();
+              showToast("اتحذف " + snapshot.name + " (الكود " + snapshot.code + ") وكان " + snapshot.qty + " قطعة.", function () {
+                wState.branches[idx].items[snapshot.uid] = snapshot;
+                wSave(); renderWarehouse();
+              });
+            },
+            onQty: function (row, qty) {
+              if (qty <= 0) {
+                var snapshot = JSON.parse(JSON.stringify(row));
+                var idx = wState.active;
+                delete wState.branches[idx].items[row.uid];
+                wSave(); renderWarehouse();
+                showToast("اتحذف " + snapshot.name + " من الاستلام.", function () {
+                  wState.branches[idx].items[snapshot.uid] = snapshot;
+                  wSave(); renderWarehouse();
+                });
+                return;
+              }
+              row.qty = Math.min(qty, 99999); row.updated = Date.now(); wFlashUid = row.uid;
+              wSave(); renderWarehouse();
+            },
+            onLiveQty: function (row, qty) {
+              row.qty = qty; row.updated = Date.now();
+              wSave();
+              var totals = totalsOf(rowsOf(wBranch().items));
+              $("wTotalPieces").textContent = num(totals.pieces);
+              $("wListSub").textContent = num(totals.models) + " موديل • " + num(totals.pieces) + " قطعة";
+            }
+          });
+        }
+        function addWarehouseItem(item, source, flashFn) {
+          var b = wBranch();
+          var uid = itemUid(item);
+          if (b.items[uid]) { b.items[uid].qty += 1; b.items[uid].updated = Date.now(); }
+          else {
+            b.items[uid] = { uid: uid, code: item.code, barcode: item.barcode,
+              name: item.name, qty: 1, updated: Date.now() };
+          }
+          wFlashUid = uid;
+          wSave(); renderWarehouse();
+          setFb($("wFeedback"), "ok", "+1",
+            "الكود " + item.code + " • بقى " + b.items[uid].qty + " قطعة في " + wBranchName(), item.name);
+          buzz(40); beepOk();
+          if (source === "camera" && flashFn) flashFn();
+        }
+        scanners.push(makeScanner("w", $("wManualInput"), function (value, source, flashFn) {
+          addGeneric(value, source, $("wFeedback"), function (item, src) {
+            addWarehouseItem(item, src, flashFn);
+          });
+        }));
+        $("wManualForm").addEventListener("submit", function (event) {
+          event.preventDefault();
+          ensureAudio();
+          var ok = addGeneric($("wManualInput").value, "manual", $("wFeedback"), addWarehouseItem);
+          if (ok) $("wManualInput").value = ""; else $("wManualInput").select();
+          $("wManualInput").focus();
+        });
+        $("wReceiverInput").addEventListener("input", function () {
+          wBranch().receiver = $("wReceiverInput").value;
+          wSave();
+        });
+        function wSaveDate() {
+          if ($("wDateInput").value) { wBranch().date = $("wDateInput").value; wSave(); }
+        }
+        $("wDateInput").addEventListener("input", wSaveDate);
+        $("wDateInput").addEventListener("change", wSaveDate);
+        $("wSearchInput").addEventListener("input", renderWarehouseList);
+        window.addEventListener("storage", function (event) {
+          if (event.key !== W_KEY) return;
+          wState = wLoad(); wSaveOk = true;
+          if (activeTab === "warehouse") renderWarehouse();
+        });
+        function wFlush() {
+          wBranch().receiver = $("wReceiverInput").value;
+          if ($("wDateInput").value) wBranch().date = $("wDateInput").value;
+          wSave();
+        }
+        window.addEventListener("pagehide", wFlush);
+        window.addEventListener("beforeunload", wFlush);
+        document.addEventListener("visibilitychange", function () { if (document.hidden) wFlush(); });
+
+        function wExportRows() {
+          return rowsOf(wBranch().items).sort(function (a, c) {
+            var byCode = Number(a.code) - Number(c.code);
+            return byCode !== 0 ? byCode : a.name.localeCompare(c.name);
+          });
+        }
+        function wFileBase() {
+          var safe = wBranchName().replace(/[\\/:*?"<>|]/g, "").trim() || "فرع";
+          return "استلام-مخزن-Retro-" + safe + "-" + wBranch().date;
+        }
+        function wExportCSV() {
+          var b = wBranch();
+          var lines = [["الفرع", "تاريخ الاستلام", "اسم اللي استلم", "الكود", "الباركود", "اسم الصنف", "الكمية"]];
+          wExportRows().forEach(function (r) {
+            lines.push([wBranchName(), b.date, b.receiver, r.code, r.barcode || "", r.name, r.qty]);
+          });
+          var csv = "﻿" + lines.map(function (line) { return line.map(csvCell).join(","); }).join("\r\n");
+          download(new Blob([csv], { type: "text/csv;charset=utf-8" }), wFileBase() + ".csv");
+          showToast("نزل ملف CSV باستلام " + wBranchName() + ".", null);
+        }
+        function wExportExcel() {
+          var b = wBranch();
+          var rows = wExportRows();
+          var totals = totalsOf(rows);
+          function cell(value, type, style) {
+            return "<Cell" + (style ? " ss:StyleID=\"" + style + "\"" : "") +
+              "><Data ss:Type=\"" + type + "\">" + xmlEscape(value) + "</Data></Cell>";
+          }
+          var body = "";
+          body += "<Row>" + cell("استلام بضاعة من المخزن الرئيسي — " + wBranchName(), "String", "title") + "</Row>";
+          body += "<Row>" + cell("الفرع", "String", "head") + cell(wBranchName(), "String") +
+            cell("تاريخ الاستلام", "String", "head") + cell(b.date, "String") +
+            cell("اسم اللي استلم", "String", "head") + cell(b.receiver || "—", "String") + "</Row>";
+          body += "<Row>" + cell("إجمالي القطع", "String", "head") + cell(totals.pieces, "Number") +
+            cell("عدد الموديلات", "String", "head") + cell(totals.models, "Number") + "</Row>";
+          body += "<Row></Row>";
+          body += "<Row>" + ["الكود", "الباركود", "اسم الصنف", "الكمية"].map(function (h) {
+            return cell(h, "String", "head");
+          }).join("") + "</Row>";
+          rows.forEach(function (r) {
+            body += "<Row>" + cell(r.code, "String") + cell(r.barcode || "", "String") +
+              cell(r.name, "String") + cell(r.qty, "Number") + "</Row>";
+          });
+          var xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
+            "<?mso-application progid=\"Excel.Sheet\"?>\n" +
+            "<Workbook xmlns=\"urn:schemas-microsoft-com:office:spreadsheet\" " +
+            "xmlns:ss=\"urn:schemas-microsoft-com:office:spreadsheet\">" +
+            "<Styles>" +
+            "<Style ss:ID=\"title\"><Font ss:Bold=\"1\" ss:Size=\"14\"/></Style>" +
+            "<Style ss:ID=\"head\"><Font ss:Bold=\"1\"/><Interior ss:Color=\"#FDEADD\" ss:Pattern=\"Solid\"/></Style>" +
+            "</Styles>" +
+            "<Worksheet ss:Name=\"الاستلام\"><Table>" +
+            "<Column ss:Width=\"90\"/><Column ss:Width=\"150\"/><Column ss:Width=\"320\"/><Column ss:Width=\"80\"/>" +
+            body + "</Table>" +
+            "<WorksheetOptions xmlns=\"urn:schemas-microsoft-com:office:excel\"><RightToLeft/></WorksheetOptions>" +
+            "</Worksheet></Workbook>";
+          download(new Blob([xml], { type: "application/vnd.ms-excel;charset=utf-8" }), wFileBase() + ".xls");
+          showToast("نزل ملف Excel باستلام " + wBranchName() + ".", null);
+        }
+        $("wExcelBtn").addEventListener("click", wExportExcel);
+        $("wCsvBtn").addEventListener("click", wExportCSV);
+        $("wClearBtn").addEventListener("click", function () {
+          var totals = totalsOf(rowsOf(wBranch().items));
+          if (!totals.models) return;
+          openSheet(function (box) {
+            sheetTitle(box, "تمسح استلام " + wBranchName() + " كله؟");
+            sheetText(box, "هيتمسح " + num(totals.models) + " موديل بإجمالي " + num(totals.pieces) +
+              " قطعة من الفرع ده بس، وباقي الفروع مش هتتأثر. لو لسه ما نزّلتش Excel، نزّله الأول.");
+            var actions = document.createElement("div");
+            actions.className = "sheet-actions";
+            sheetButton(actions, "أيوه، امسح الكل", "danger", function () {
+              var snapshot = JSON.parse(JSON.stringify(wBranch().items));
+              var idx = wState.active;
+              wState.branches[idx].items = {};
+              wFlashUid = null;
+              wSave(); closeSheet(); renderWarehouse();
+              showToast("اتمسح استلام " + wBranchName() + " كله.", function () {
+                wState.branches[idx].items = snapshot;
+                wSave(); renderWarehouse();
+              });
+            });
+            sheetButton(actions, "لا، رجوع", "", closeSheet);
+            box.appendChild(actions);
+          });
+        });
+        $("wFinishBtn").addEventListener("click", function () {
+          var b = wBranch();
+          var totals = totalsOf(rowsOf(b.items));
+          if (!totals.models) return;
+          openSheet(function (box) {
+            sheetTitle(box, "خلصت استلام " + wBranchName() + "؟");
+            sheetText(box, "راجع الملخص، وبعدين نزّل الملف. الاستلام هيفضل محفوظ على الجهاز لحد ما تبدأ استلام جديد أو تمسحه بنفسك.");
+            summaryBox(box, [
+              ["الفرع", wBranchName()],
+              ["تاريخ الاستلام", b.date],
+              ["اسم اللي استلم", b.receiver || "مش مكتوب"],
+              ["عدد الموديلات", num(totals.models)],
+              ["إجمالي القطع", num(totals.pieces)]
+            ]);
+            var actions = document.createElement("div");
+            actions.className = "sheet-actions";
+            sheetButton(actions, "نزّل Excel وابدأ استلام جديد للفرع ده", "primary", function () {
+              wExportExcel();
+              var snapshot = JSON.parse(JSON.stringify(b.items));
+              var idx = wState.active;
+              b.items = {}; b.date = todayISO(); wFlashUid = null;
+              wSave(); closeSheet(); renderWarehouse();
+              showToast("نزل الملف وبدأ استلام جديد في " + wBranchName() + ".", function () {
+                wState.branches[idx].items = snapshot;
+                wSave(); renderWarehouse();
+              });
+            });
+            sheetButton(actions, "نزّل Excel بس وسيب الاستلام زي ما هو", "accent", function () {
+              wExportExcel(); closeSheet();
+            });
+            sheetButton(actions, "لسه ما خلصتش، رجوع للاستلام", "", closeSheet);
+            box.appendChild(actions);
+          });
+        });
+
+        /* ---------- Init ---------- */
+        renderDraft();
+        renderWarehouse();
+        renderAuth();
+        if (!wState.savedAt) wSave();
+      })();
     </script>
   </body>
 </html>
