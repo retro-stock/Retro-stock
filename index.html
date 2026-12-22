@@ -999,7 +999,7 @@
       var byCode = new Map();
       var byBarcode = new Map();
       ITEMS.forEach(function (row) {
-        var item = { code: row[0], barcode: row[1], name: row[2] };
+        var item = { code: row.code, barcode: row.barcode, name: row.name };
         if (!byCode.has(item.code)) byCode.set(item.code, []);
         byCode.get(item.code).push(item);
         if (item.barcode) {
