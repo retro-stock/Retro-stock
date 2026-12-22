@@ -590,8 +590,8 @@
             </div>
             <div class="wa-panel" id="receiveWaPanel">
               <div class="wa-title">الاستلام اتسجل ✓</div>
-              <p>دوس الزرار اللي تحت عشان تبعت تفاصيل الاستلام والفروق إن وجدت لهيثم على الواتساب فيتنفذ على السيستم.</p>
-              <a class="wa-btn" id="receiveWaLink" href="#" target="_blank" rel="noopener">ابعت التفاصيل لهيثم على الواتساب</a>
+              <p>دوس الزرار اللي تحت واختار جروب الواتساب عشان تبعت تفاصيل الاستلام والفروق إن وجدت.</p>
+              <a class="wa-btn" id="receiveWaLink" href="#" target="_blank" rel="noopener">ابعت على جروب واتساب</a>
             </div>
           </section>
 
@@ -668,8 +668,8 @@
                 <button type="button" class="small-btn danger" id="clearDraftBtn" style="width:100%;margin-top:9px" disabled>امسح اللي جمعته وابدأ من جديد</button>
                 <div class="wa-panel" id="transferWaPanel">
                   <div class="wa-title">التحويل اتبعت واتسجل ✓</div>
-                  <p>دوس الزرار اللي تحت عشان تبعت تفاصيل التحويل لهيثم على الواتساب فيتنفذ على السيستم.</p>
-                  <a class="wa-btn" id="transferWaLink" href="#" target="_blank" rel="noopener">ابعت التفاصيل لهيثم على الواتساب</a>
+                  <p>دوس الزرار اللي تحت واختار جروب الواتساب عشان تبعت تفاصيل التحويل.</p>
+                  <a class="wa-btn" id="transferWaLink" href="#" target="_blank" rel="noopener">ابعت على جروب واتساب</a>
                 </div>
               </section>
             </div>
@@ -2839,7 +2839,12 @@
           });
         });
         function waLink(message) {
-          return "https://wa.me/201114116117?text=" + encodeURIComponent(message);
+          return "https://wa.me/?text=" + encodeURIComponent(message);
+        }
+        function systemRefMessage(t) {
+          return "اتنفذ التحويل على السيستم — Retro\n" +
+            "من: " + t.from_branch + "\nإلى: " + t.to_branch + "\n" +
+            "رقم التحويل على السيستم: " + t.system_ref;
         }
         function itemsLines(items, receivedMode) {
           return items.map(function (it) {
@@ -2996,6 +3001,7 @@
             metaText += "\nاستلمه " + (t.received_by_name || "—") + " • " + fmtDateTime(t.received_at) +
               " • وصل " + num(got) + " من " + num(total) + " قطعة";
           }
+          if (t.system_ref) metaText += "\nرقم التحويل على السيستم: " + t.system_ref;
           meta.textContent = metaText;
           meta.style.whiteSpace = "pre-line";
           li.appendChild(meta);
@@ -3023,9 +3029,41 @@
           }
           var wa = document.createElement("a");
           wa.className = "small-btn"; wa.target = "_blank"; wa.rel = "noopener";
-          wa.textContent = "ابعت التفاصيل لهيثم على الواتساب";
+          wa.textContent = "ابعت على جروب واتساب";
           wa.href = waLink(t.status === "sent" ? transferMessage(t, items) : receiptMessage(t, items));
           actions.appendChild(wa);
+          if (isAdmin()) {
+            var refRow = document.createElement("div");
+            refRow.style.display = "flex"; refRow.style.gap = "8px"; refRow.style.marginTop = "10px";
+            var refIn = document.createElement("input");
+            refIn.type = "text"; refIn.dir = "ltr"; refIn.autocomplete = "off";
+            refIn.placeholder = "رقم التحويل على السيستم";
+            refIn.value = t.system_ref || "";
+            refIn.style.flex = "1"; refIn.style.minWidth = "0";
+            var refBtn = document.createElement("button");
+            refBtn.type = "button"; refBtn.className = "primary-btn";
+            refBtn.textContent = "احفظ وابعت على الجروب";
+            refBtn.style.width = "auto"; refBtn.style.whiteSpace = "nowrap";
+            refBtn.addEventListener("click", function () {
+              var ref = refIn.value.trim();
+              if (!ref) { setSyncStatus("اكتب رقم التحويل الأول.", true); return; }
+              refBtn.disabled = true; refBtn.textContent = "بنحفظ…";
+              sb.from("transfers").update({ system_ref: ref }).eq("id", t.id)
+                .then(function (res) {
+                  refBtn.disabled = false; refBtn.textContent = "احفظ وابعت على الجروب";
+                  if (res.error) { setSyncStatus("ما اتحفظش الرقم: " + res.error.message, true); return; }
+                  t.system_ref = ref;
+                  setSyncStatus("اتحفظ رقم التحويل ✓");
+                  window.open(waLink(systemRefMessage(t)), "_blank");
+                  loadTransfers();
+                }).catch(function (err) {
+                  refBtn.disabled = false; refBtn.textContent = "احفظ وابعت على الجروب";
+                  setSyncStatus("حصلت مشكلة: " + (err && err.message ? err.message : err), true);
+                });
+            });
+            refRow.appendChild(refIn); refRow.appendChild(refBtn);
+            actions.appendChild(refRow);
+          }
           li.appendChild(actions);
           return li;
         }
