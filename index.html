@@ -1030,8 +1030,8 @@
       function defaultState() {
         return {
           active: 0,
-          branches: [1, 2, 3].map(function (n) {
-            return { name: "فرع " + n, counter: "", date: todayISO(), items: {} };
+          branches: ["الهرم", "حدائق 1", "حدائق 2"].map(function (n) {
+            return { name: n, counter: "", date: todayISO(), items: {} };
           })
         };
       }
@@ -1049,7 +1049,9 @@
           if (!validState(parsed)) return defaultState();
           parsed.active = Math.min(2, Math.max(0, parsed.active | 0));
           if (typeof parsed.savedAt !== "number" || !isFinite(parsed.savedAt)) parsed.savedAt = null;
-          parsed.branches.forEach(function (b) {
+          var fixedNames = ["الهرم", "حدائق 1", "حدائق 2"];
+          parsed.branches.forEach(function (b, idx) {
+            if (/^فرع \d+$/.test(b.name)) b.name = fixedNames[idx];
             if (typeof b.counter !== "string") b.counter = "";
             if (typeof b.date !== "string" || !b.date) b.date = todayISO();
             /* A branch with nothing counted yet starts on today's date. */
