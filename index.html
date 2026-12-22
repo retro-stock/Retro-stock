@@ -1996,6 +1996,12 @@
         }
         function num(n) { return Number(n || 0).toLocaleString("en-US"); }
         function branchNames() { return state.branches.map(function (b) { return b.name; }); }
+        function normBranch(name) {
+          return String(name || "").trim().replace(/[٠-٩]/g, function (d) {
+            return "٠١٢٣٤٥٦٧٨٩".indexOf(d);
+          }).replace(/\s+/g, " ");
+        }
+        function sameBranch(a, b) { return normBranch(a) === normBranch(b); }
         function fmtDateTime(iso) {
           if (!iso) return "";
           try {
@@ -2942,7 +2948,7 @@
           });
         }
         function isIncomingPending(t) {
-          return t.status === "sent" && (isAdmin() || t.to_branch === myBranch());
+          return t.status === "sent" && (isAdmin() || sameBranch(t.to_branch, myBranch()));
         }
         function updateBadge() {
           var count = transfersCache.filter(isIncomingPending).length;
