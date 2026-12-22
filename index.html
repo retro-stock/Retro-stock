@@ -2685,6 +2685,32 @@
               });
             });
             row.appendChild(save);
+            /* password change (admin only) */
+            var pf = document.createElement("div"); pf.className = "field"; pf.style.marginTop = "12px";
+            var pl = document.createElement("label"); pl.textContent = "كلمة سر جديدة";
+            var prow = document.createElement("div"); prow.style.display = "flex"; prow.style.gap = "8px";
+            var pin = document.createElement("input"); pin.type = "text"; pin.dir = "ltr"; pin.autocomplete = "off";
+            pin.placeholder = "اكتب كلمة السر الجديدة"; pin.style.flex = "1"; pin.style.minWidth = "0";
+            var pbtn = document.createElement("button"); pbtn.type = "button"; pbtn.className = "primary-btn";
+            pbtn.textContent = "غيّر كلمة السر"; pbtn.style.width = "auto"; pbtn.style.whiteSpace = "nowrap";
+            pbtn.addEventListener("click", function () {
+              var np = pin.value.trim();
+              if (np.length < 6) { setSyncStatus("كلمة السر لازم تكون 6 حروف أو أكتر.", true); return; }
+              pbtn.disabled = true; pbtn.textContent = "بنغير…";
+              sb.rpc("admin_set_password", { target_user: profile.id, new_password: np })
+                .then(function (res) {
+                  pbtn.disabled = false; pbtn.textContent = "غيّر كلمة السر";
+                  if (res.error) { setSyncStatus("ما اتغيرتش كلمة السر: " + res.error.message, true); return; }
+                  pin.value = "";
+                  setSyncStatus("اتغيرت كلمة سر " + (profile.display_name || profile.email || "") + " ✓ اديها للفرع وهيدخل بيها على طول.");
+                }).catch(function (err) {
+                  pbtn.disabled = false; pbtn.textContent = "غيّر كلمة السر";
+                  setSyncStatus("حصلت مشكلة: " + (err && err.message ? err.message : err), true);
+                });
+            });
+            prow.appendChild(pin); prow.appendChild(pbtn);
+            pf.appendChild(pl); pf.appendChild(prow);
+            row.appendChild(pf);
             list.appendChild(row);
           });
         }
